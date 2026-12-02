@@ -1,0 +1,2036 @@
+{
+  "document": "Leave Policy.pdf",
+  "elements": [
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        72.02400207519531,
+        74.16000366210938,
+        135.8350372314453,
+        85.20000457763672
+      ],
+      "text": "[Resilience X]"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        72.02400207519531,
+        96.61996459960938,
+        154.67503356933594,
+        107.65996551513672
+      ],
+      "text": "Leave Policy 2024"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        72.02400207519531,
+        119.17996215820312,
+        219.6250457763672,
+        159.13999938964844
+      ],
+      "text": "Effective Date: January 1, 2024\nPolicy ID: HR-LP-2024-V1.0\nApproved By: Board of Directors"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        72.02400207519531,
+        170.66000366210938,
+        153.8350372314453,
+        181.6999969482422
+      ],
+      "text": "Table of Contents"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        72.02400207519531,
+        193.10000610351562,
+        147.95504760742188,
+        204.13999938964844
+      ],
+      "text": "1.0 Introduction"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        213.93020629882812,
+        212.06504821777344,
+        226.6999969482422
+      ],
+      "text": "•\n1.1 Purpose and Scope"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        236.37020874023438,
+        291.7450256347656,
+        249.13999938964844
+      ],
+      "text": "•\n1.2 Our Philosophy on Work-Life Balance"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        258.8401794433594,
+        181.7950439453125,
+        271.6099853515625
+      ],
+      "text": "•\n1.3 Applicability"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        281.4001770019531,
+        193.5850372314453,
+        294.16998291015625
+      ],
+      "text": "•\n1.4 Key Definitions"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        72.02400207519531,
+        305.5699768066406,
+        204.7450408935547,
+        316.6099853515625
+      ],
+      "text": "2.0 General Leave Provisions"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        326.4001770019531,
+        193.22503662109375,
+        339.16998291015625
+      ],
+      "text": "•\n2.1 The Leave Year"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        348.8401794433594,
+        268.22503662109375,
+        361.6099853515625
+      ],
+      "text": "•\n2.2 Procedure for Requesting Leave"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        371.4001770019531,
+        212.7850341796875,
+        384.16998291015625
+      ],
+      "text": "•\n2.3 Approval Workflow"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        393.8401794433594,
+        244.82504272460938,
+        406.6099853515625
+      ],
+      "text": "•\n2.4 Leave Balance and Accrual"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        416.2801818847656,
+        219.02503967285156,
+        429.04998779296875
+      ],
+      "text": "•\n2.5 Leave Carry-Forward"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        438.8601989746094,
+        209.6650390625,
+        451.6300048828125
+      ],
+      "text": "•\n2.6 Leave Encashment"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        461.3002014160156,
+        262.46502685546875,
+        474.07000732421875
+      ],
+      "text": "•\n2.7 Leave During Probation Period"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        483.8601989746094,
+        247.94503784179688,
+        496.6300048828125
+      ],
+      "text": "•\n2.8 Leave During Notice Period"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        506.3002014160156,
+        372.405029296875,
+        519.0700073242188
+      ],
+      "text": "•\n2.9 Unauthorized Absence (Abandonment of Employment)"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        528.8601684570312,
+        227.42503356933594,
+        541.6300048828125
+      ],
+      "text": "•\n2.10 Contact During Leave"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        72.02400207519531,
+        553.0299682617188,
+        251.06504821777344,
+        564.0700073242188
+      ],
+      "text": "3.0 Paid Time Off (PTO) / Annual Leave"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        573.7401733398438,
+        163.55503845214844,
+        586.510009765625
+      ],
+      "text": "•\n3.1 Purpose"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        596.3001708984375,
+        241.3450469970703,
+        609.0700073242188
+      ],
+      "text": "•\n3.2 Eligibility and Entitlement"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        618.7701416015625,
+        203.06504821777344,
+        631.5399780273438
+      ],
+      "text": "•\n3.3 Accrual Schedule"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        641.3301391601562,
+        256.34503173828125,
+        654.0999755859375
+      ],
+      "text": "•\n3.4 Planning and Scheduling PTO"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        663.7701416015625,
+        179.0350341796875,
+        676.5399780273438
+      ],
+      "text": "•\n3.5 Restrictions"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        686.3301391601562,
+        188.18504333496094,
+        699.0999755859375
+      ],
+      "text": "•\n3.6 Case Example"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        72.02400207519531,
+        710.4999389648438,
+        137.51504516601562,
+        721.5399780273438
+      ],
+      "text": "4.0 Sick Leave"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        731.2101440429688,
+        163.55503845214844,
+        743.97998046875
+      ],
+      "text": "•\n4.1 Purpose"
+    },
+    {
+      "type": "text",
+      "page": 1,
+      "bbox": [
+        90.02400207519531,
+        753.7661743164062,
+        179.39503479003906,
+        766.5360107421875
+      ],
+      "text": "•\n4.2 Entitlement"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        72.43020629882812,
+        227.7850341796875,
+        85.20000457763672
+      ],
+      "text": "•\n4.3 Notification Procedure"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        94.89016723632812,
+        284.4250183105469,
+        107.65996551513672
+      ],
+      "text": "•\n4.4 Medical Certification Requirements"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        117.45016479492188,
+        213.7450408935547,
+        130.21995544433594
+      ],
+      "text": "•\n4.5 Long-Term Sickness"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        139.89016723632812,
+        195.50503540039062,
+        152.6599578857422
+      ],
+      "text": "•\n4.6 Return to Work"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        162.45016479492188,
+        188.18504333496094,
+        175.21995544433594
+      ],
+      "text": "•\n4.7 Case Example"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        72.02400207519531,
+        186.61996459960938,
+        160.19503784179688,
+        197.6599578857422
+      ],
+      "text": "5.0 Public Holidays"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        207.45016479492188,
+        237.14503479003906,
+        220.21995544433594
+      ],
+      "text": "•\n5.1 Official Holiday Schedule"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        229.89016723632812,
+        251.6650390625,
+        242.6599578857422
+      ],
+      "text": "•\n5.2 Working on a Public Holiday"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        252.36019897460938,
+        202.82504272460938,
+        265.1300048828125
+      ],
+      "text": "•\n5.3 Floating Holidays"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        72.02400207519531,
+        276.6499938964844,
+        165.35504150390625,
+        287.69000244140625
+      ],
+      "text": "6.0 Maternity Leave"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        297.3601989746094,
+        225.50503540039062,
+        310.1300048828125
+      ],
+      "text": "•\n6.1 Purpose and Eligibility"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        319.9201965332031,
+        203.30503845214844,
+        332.69000244140625
+      ],
+      "text": "•\n6.2 Duration and Pay"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        342.3601989746094,
+        225.8650360107422,
+        355.1300048828125
+      ],
+      "text": "•\n6.3 Application Procedure"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        364.8002014160156,
+        223.70504760742188,
+        377.57000732421875
+      ],
+      "text": "•\n6.4 Benefits During Leave"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        387.3601989746094,
+        209.06504821777344,
+        400.1300048828125
+      ],
+      "text": "•\n6.5 Returning to Work"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        409.8002014160156,
+        188.18504333496094,
+        422.57000732421875
+      ],
+      "text": "•\n6.6 Case Example"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        72.02400207519531,
+        434.1099853515625,
+        161.39503479003906,
+        445.1499938964844
+      ],
+      "text": "7.0 Paternity Leave"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        454.8201904296875,
+        225.50503540039062,
+        467.5899963378906
+      ],
+      "text": "•\n7.1 Purpose and Eligibility"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        477.38018798828125,
+        203.30503845214844,
+        490.1499938964844
+      ],
+      "text": "•\n7.2 Duration and Pay"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        499.8201904296875,
+        225.8650360107422,
+        512.5899658203125
+      ],
+      "text": "•\n7.3 Application Procedure"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        522.2601928710938,
+        188.18504333496094,
+        535.030029296875
+      ],
+      "text": "•\n7.4 Case Example"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        72.02400207519531,
+        546.5499267578125,
+        180.7150421142578,
+        557.5899658203125
+      ],
+      "text": "8.0 Bereavement Leave"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        567.2601928710938,
+        163.55503845214844,
+        580.030029296875
+      ],
+      "text": "•\n8.1 Purpose"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        589.8201293945312,
+        179.39503479003906,
+        602.5899658203125
+      ],
+      "text": "•\n8.2 Entitlement"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        612.2901611328125,
+        259.22503662109375,
+        625.0599975585938
+      ],
+      "text": "•\n8.3 Definition of Family Members"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        634.8501586914062,
+        172.9150390625,
+        647.6199951171875
+      ],
+      "text": "•\n8.4 Procedure"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        657.2901611328125,
+        188.18504333496094,
+        670.0599975585938
+      ],
+      "text": "•\n8.5 Case Example"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        72.02400207519531,
+        681.4599609375,
+        272.3050231933594,
+        692.5
+      ],
+      "text": "9.0 Jury Duty and Civic Responsibility Leave"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        702.2901611328125,
+        163.55503845214844,
+        715.0599975585938
+      ],
+      "text": "•\n9.1 Purpose"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        724.7301635742188,
+        210.26504516601562,
+        737.5
+      ],
+      "text": "•\n9.2 Procedure and Pay"
+    },
+    {
+      "type": "text",
+      "page": 2,
+      "bbox": [
+        90.02400207519531,
+        747.2861328125,
+        196.3450469970703,
+        760.0559692382812
+      ],
+      "text": "•\n9.3 Documentation"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        72.43020629882812,
+        188.18504333496094,
+        85.20000457763672
+      ],
+      "text": "•\n9.4 Case Example"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        72.02400207519531,
+        96.61996459960938,
+        238.94503784179688,
+        107.65996551513672
+      ],
+      "text": "10.0 Unpaid Leave of Absence (LOA)"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        117.45016479492188,
+        231.14503479003906,
+        130.21995544433594
+      ],
+      "text": "•\n10.1 Purpose and Eligibility"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        139.89016723632812,
+        171.5950469970703,
+        152.6599578857422
+      ],
+      "text": "•\n10.2 Duration"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        162.45016479492188,
+        281.0650329589844,
+        175.21995544433594
+      ],
+      "text": "•\n10.3 Application and Approval Process"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        184.89016723632812,
+        325.1250305175781,
+        197.6599578857422
+      ],
+      "text": "•\n10.4 Impact on Employment Status and Benefits"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        207.45016479492188,
+        306.6250305175781,
+        220.21995544433594
+      ],
+      "text": "•\n10.5 Case Example: Sabbatical for Education"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        72.02400207519531,
+        231.61996459960938,
+        195.14503479003906,
+        242.6599578857422
+      ],
+      "text": "11.0 Compassionate Leave"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        252.36019897460938,
+        169.19503784179688,
+        265.1300048828125
+      ],
+      "text": "•\n11.1 Purpose"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        274.9201965332031,
+        233.5450439453125,
+        287.69000244140625
+      ],
+      "text": "•\n11.2 Eligibility and Duration"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        297.3601989746094,
+        274.1050109863281,
+        310.1300048828125
+      ],
+      "text": "•\n11.3 Application and Documentation"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        319.9201965332031,
+        193.70504760742188,
+        332.69000244140625
+      ],
+      "text": "•\n11.4 Case Example"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        72.02400207519531,
+        344.0899963378906,
+        207.7450408935547,
+        355.1300048828125
+      ],
+      "text": "12.0 Special Leave Categories"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        364.8002014160156,
+        201.98504638671875,
+        377.57000732421875
+      ],
+      "text": "•\n12.1 Adoption Leave"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        387.3601989746094,
+        189.26504516601562,
+        400.1300048828125
+      ],
+      "text": "•\n12.2 Voting Leave"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        409.8002014160156,
+        229.82504272460938,
+        422.57000732421875
+      ],
+      "text": "•\n12.3 Military Service Leave"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        72.02400207519531,
+        434.1099853515625,
+        214.5850372314453,
+        445.1499938964844
+      ],
+      "text": "13.0 Roles and Responsibilities"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        454.8201904296875,
+        248.06504821777344,
+        467.5899963378906
+      ],
+      "text": "•\n13.1 Employee Responsibilities"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        477.38018798828125,
+        244.22503662109375,
+        490.1499938964844
+      ],
+      "text": "•\n13.2 Manager Responsibilities"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        499.8201904296875,
+        363.0450134277344,
+        512.5899658203125
+      ],
+      "text": "•\n13.3 Human Resources (HR) Department Responsibilities"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        72.02400207519531,
+        523.989990234375,
+        194.18504333496094,
+        535.030029296875
+      ],
+      "text": "14.0 Policy Administration"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        544.8201293945312,
+        208.70504760742188,
+        557.5899658203125
+      ],
+      "text": "•\n14.1 Policy Exceptions"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        567.2601928710938,
+        197.7850341796875,
+        580.030029296875
+      ],
+      "text": "•\n14.2 Confidentiality"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        90.02400207519531,
+        589.8201293945312,
+        299.3050231933594,
+        602.5899658203125
+      ],
+      "text": "•\n14.3 Policy Interpretation and Governance"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        72.02400207519531,
+        614.0199584960938,
+        256.46502685546875,
+        625.0599975585938
+      ],
+      "text": "15.0 Frequently Asked Questions (FAQs)"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        72.02400207519531,
+        636.5799560546875,
+        170.15504455566406,
+        647.6199951171875
+      ],
+      "text": "16.0 Revision History"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        72.02400207519531,
+        659.0199584960938,
+        147.95504760742188,
+        670.0599975585938
+      ],
+      "text": "1.0 Introduction"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        72.02400207519531,
+        681.4599609375,
+        177.8350372314453,
+        692.5
+      ],
+      "text": "1.1 Purpose and Scope"
+    },
+    {
+      "type": "text",
+      "page": 3,
+      "bbox": [
+        72.02400207519531,
+        704.0199584960938,
+        518.2938842773438,
+        758.4959716796875
+      ],
+      "text": "This document outlines the official leave policies and procedures for all employees of [Resilience X].\nThe purpose of this policy is to provide a clear, fair, and consistent framework for managing\nemployee time off. It ensures that employees understand their entitlements and the processes they\nmust follow to request and take leave. This policy is designed to support employee well-being while"
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        72.02400207519531,
+        74.16000366210938,
+        518.757568359375,
+        99.73998260498047
+      ],
+      "text": "ensuring operational continuity and business needs are met. This document supersedes all previous\nleave policies, whether written or verbal."
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        72.02400207519531,
+        111.13998413085938,
+        259.9450378417969,
+        122.17998504638672
+      ],
+      "text": "1.2 Our Philosophy on Work-Life Balance"
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        72.02400207519531,
+        133.69998168945312,
+        524.3800659179688,
+        202.6999969482422
+      ],
+      "text": "At [Resilience X], we recognize that our employees are our most valuable asset. We are committed to\nfostering a supportive work environment that promotes a healthy work-life balance. We believe that\nadequate rest and time away from work are essential for employee health, morale, engagement, and\nproductivity. Our leave policies are designed to provide employees with the flexibility to manage\npersonal and family needs, pursue personal interests, and recharge."
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        72.02400207519531,
+        214.10000610351562,
+        147.95504760742188,
+        225.13999938964844
+      ],
+      "text": "1.3 Applicability"
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        72.02400207519531,
+        236.54000854492188,
+        520.8595581054688,
+        291.16998291015625
+      ],
+      "text": "This policy applies to all full-time and part-time permanent employees of [Resilience X]. Contractual,\ntemporary, and intern staff may have different leave entitlements as specified in their individual\nemployment agreements. Specific provisions may vary based on local labor laws in the jurisdictions\nwhere we operate. In case of any conflict, local law shall prevail."
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        72.02400207519531,
+        302.5699768066406,
+        159.8350372314453,
+        313.6099853515625
+      ],
+      "text": "1.4 Key Definitions"
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        90.02400207519531,
+        323.4001770019531,
+        517.1209106445312,
+        350.57000732421875
+      ],
+      "text": "•\nEmployee: Any individual employed by [Resilience X] on a full-time or part-time permanent\nbasis."
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        90.02400207519531,
+        360.3601989746094,
+        478.6350402832031,
+        373.1300048828125
+      ],
+      "text": "•\nManager: An employee with direct supervisory responsibility for other employees."
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        90.02400207519531,
+        382.8002014160156,
+        418.84503173828125,
+        395.57000732421875
+      ],
+      "text": "•\nHR Department: The Human Resources department of [Resilience X]."
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        90.02400207519531,
+        405.3601989746094,
+        525.6607666015625,
+        432.5299987792969
+      ],
+      "text": "•\nHRIS: The Human Resources Information System (e.g., Workday, SAP SuccessFactors) used for\nmanaging employee data, including leave requests and balances."
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        90.02400207519531,
+        442.3401794433594,
+        519.9517211914062,
+        469.6300048828125
+      ],
+      "text": "•\nLeave Year: The official 12-month period for which leave is calculated, running from January\n1st to December 31st."
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        90.02400207519531,
+        479.3002014160156,
+        357.5250244140625,
+        492.07000732421875
+      ],
+      "text": "•\nAccrual: The process of earning leave credits over time."
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        90.02400207519531,
+        501.74017333984375,
+        474.5550231933594,
+        514.5099487304688
+      ],
+      "text": "•\nMedical Practitioner: A licensed and registered doctor or healthcare professional."
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        72.02400207519531,
+        526.0299682617188,
+        204.7450408935547,
+        537.0700073242188
+      ],
+      "text": "2.0 General Leave Provisions"
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        72.02400207519531,
+        548.469970703125,
+        158.75503540039062,
+        559.510009765625
+      ],
+      "text": "2.1 The Leave Year"
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        72.02400207519531,
+        571.0299682617188,
+        514.67822265625,
+        610.989990234375
+      ],
+      "text": "The leave year at [Resilience X] is the calendar year, commencing on January 1st and ending on\nDecember 31st. Leave entitlements are calculated based on this period. For employees joining mid-\nyear, leave entitlement will be prorated for the remainder of the leave year."
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        72.02400207519531,
+        622.5399169921875,
+        235.3450469970703,
+        633.5799560546875
+      ],
+      "text": "2.2 Procedure for Requesting Leave"
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        90.02400207519531,
+        643.2501831054688,
+        481.08367919921875,
+        670.5399780273438
+      ],
+      "text": "•\nAll leave requests, with the exception of sudden emergencies like sickness, must be\nsubmitted in advance through the company's designated HRIS portal."
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        90.02400207519531,
+        680.2101440429688,
+        517.50439453125,
+        707.5
+      ],
+      "text": "•\nEmployees must provide the type of leave requested, start date, end date, and any relevant\ncomments for the approver."
+    },
+    {
+      "type": "text",
+      "page": 4,
+      "bbox": [
+        90.02400207519531,
+        717.170166015625,
+        513.5191650390625,
+        758.9760131835938
+      ],
+      "text": "•\nVerbal or email requests are not considered official submissions but may be used for initial\ncommunication, especially in emergencies. An official HRIS request must follow as soon as\npracticable."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        72.02400207519531,
+        74.16000366210938,
+        179.75503540039062,
+        85.20000457763672
+      ],
+      "text": "2.3 Approval Workflow"
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        90.02400207519531,
+        94.89016723632812,
+        524.30517578125,
+        122.17998504638672
+      ],
+      "text": "•\nLeave requests submitted via the HRIS are routed directly to the employee's line manager for\napproval."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        90.02400207519531,
+        131.97018432617188,
+        521.3135375976562,
+        159.13999938964844
+      ],
+      "text": "•\nManagers are responsible for reviewing leave requests in a timely manner, considering team\nworkload, project deadlines, and overall business needs."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        90.02400207519531,
+        168.93020629882812,
+        484.8750305175781,
+        181.6999969482422
+      ],
+      "text": "•\nIf a manager is unavailable, a designated alternate approver will handle the request."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        90.02400207519531,
+        191.37020874023438,
+        520.849609375,
+        218.6599578857422
+      ],
+      "text": "•\nEmployees will receive an automated notification once their leave is approved or rejected. If\nrejected, the manager must provide a reason."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        72.02400207519531,
+        230.05996704101562,
+        211.5850372314453,
+        241.09996032714844
+      ],
+      "text": "2.4 Leave Balance and Accrual"
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        72.02400207519531,
+        252.61996459960938,
+        517.6756591796875,
+        292.6099853515625
+      ],
+      "text": "Employees can view their current leave balances, accrual history, and future projections at any time\nthrough the HRIS employee self-service portal. Leave is accrued on a monthly or bi-weekly basis,\ndepending on the payroll cycle, and credited to the employee's account."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        72.02400207519531,
+        304.1299743652344,
+        185.15504455566406,
+        315.16998291015625
+      ],
+      "text": "2.5 Leave Carry-Forward"
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        72.02400207519531,
+        326.5699768066406,
+        514.739013671875,
+        352.1300048828125
+      ],
+      "text": "Employees are encouraged to utilize their full leave entitlement within the leave year. However, we\nunderstand this is not always possible."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        90.02400207519531,
+        361.8002014160156,
+        511.87176513671875,
+        389.0899963378906
+      ],
+      "text": "•\nPaid Time Off (PTO): A maximum of [e.g., 5] days of unused PTO can be carried forward to\nthe next leave year."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        90.02400207519531,
+        398.88018798828125,
+        521.3521118164062,
+        426.04998779296875
+      ],
+      "text": "•\nSick Leave: Unused sick leave may be carried forward up to a maximum accumulation cap of\n[e.g., 45] days to support employees during prolonged illness."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        90.02400207519531,
+        435.8601989746094,
+        486.5926513671875,
+        463.0299987792969
+      ],
+      "text": "•\nCarried-forward leave must be utilized within the first quarter (by March 31st) of the\nsubsequent year, after which it will lapse."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        72.02400207519531,
+        474.54998779296875,
+        175.31504821777344,
+        485.5899963378906
+      ],
+      "text": "2.6 Leave Encashment"
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        72.02400207519531,
+        496.989990234375,
+        525.118896484375,
+        551.5899658203125
+      ],
+      "text": "The company's policy is to encourage employees to take time off to rest. Therefore, encashment of\nleave is generally not permitted during the course of employment. Upon separation from the\ncompany, an employee's accrued and unused PTO will be paid out in their final settlement, subject to\nlocal laws."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        72.02400207519531,
+        562.989990234375,
+        229.94503784179688,
+        574.030029296875
+      ],
+      "text": "2.7 Leave During Probation Period"
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        90.02400207519531,
+        583.7001342773438,
+        397.0050354003906,
+        596.469970703125
+      ],
+      "text": "•\nEmployees on probation accrue leave as per the standard policy."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        90.02400207519531,
+        606.2601928710938,
+        504.4222412109375,
+        633.5799560546875
+      ],
+      "text": "•\nHowever, taking PTO during the probation period is generally discouraged and subject to\nmanager discretion and critical business needs."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        90.02400207519531,
+        643.2501831054688,
+        417.0450134277344,
+        656.02001953125
+      ],
+      "text": "•\nSick leave and other statutory leaves can be availed as per the policy."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        72.02400207519531,
+        667.419921875,
+        214.70504760742188,
+        678.4599609375
+      ],
+      "text": "2.8 Leave During Notice Period"
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        72.02400207519531,
+        689.97998046875,
+        512.6182250976562,
+        744.4599609375
+      ],
+      "text": "An employee serving their notice period is generally not permitted to take any leave, except in the\ncase of a verified medical emergency. The manager, in consultation with HR, may approve pre-\nplanned leave on a case-by-case basis. The company reserves the right to extend the notice period\nfor any leave taken."
+    },
+    {
+      "type": "text",
+      "page": 5,
+      "bbox": [
+        72.02400207519531,
+        755.9759521484375,
+        341.8050231933594,
+        767.0159912109375
+      ],
+      "text": "2.9 Unauthorized Absence (Abandonment of Employment)"
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        72.02400207519531,
+        74.16000366210938,
+        525.2268676757812,
+        114.26000213623047
+      ],
+      "text": "An absence of three (3) or more consecutive workdays without any notification to the manager or HR\nwill be considered an unauthorized absence. This may be treated as job abandonment and can lead\nto disciplinary action, up to and including termination of employment."
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        72.02400207519531,
+        125.66000366210938,
+        193.4650421142578,
+        136.6999969482422
+      ],
+      "text": "2.10 Contact During Leave"
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        72.02400207519531,
+        148.10000610351562,
+        514.421142578125,
+        202.6999969482422
+      ],
+      "text": "Employees on leave are expected to be completely disengaged from work. However, for business\ncontinuity, employees should set up an out-of-office auto-reply on their email and voicemail,\nproviding contact details for an alternate colleague. Managers should only contact an employee on\nleave in the case of a genuine business emergency that cannot be resolved by anyone else."
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        72.02400207519531,
+        214.10000610351562,
+        251.06504821777344,
+        225.13999938964844
+      ],
+      "text": "3.0 Paid Time Off (PTO) / Annual Leave"
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        72.02400207519531,
+        236.54000854492188,
+        128.51502990722656,
+        247.5800018310547
+      ],
+      "text": "3.1 Purpose"
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        72.02400207519531,
+        259.1299743652344,
+        498.2231750488281,
+        284.69000244140625
+      ],
+      "text": "Paid Time Off (PTO) is provided for employees to take time away from work for rest, recreation,\nvacation, or to attend to personal matters."
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        72.02400207519531,
+        296.0899963378906,
+        208.82504272460938,
+        307.1300048828125
+      ],
+      "text": "3.2 Eligibility and Entitlement"
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        72.02400207519531,
+        318.5299987792969,
+        497.64892578125,
+        344.0899963378906
+      ],
+      "text": "All permanent employees are eligible for PTO. The annual entitlement is based on employment\ntenure:"
+    },
+    {
+      "type": "table",
+      "page": 6,
+      "bbox": [
+        74.30400085449219,
+        357.7699890136719,
+        504.9756774902344,
+        458.9921569824219
+      ],
+      "table_index": 0,
+      "rows": [
+        [
+          "Years of Service",
+          "Annual PTO Entti lement\n(Days)"
+        ],
+        [
+          "0 - 2 years",
+          "18"
+        ],
+        [
+          "2 - 5 years",
+          "22"
+        ],
+        [
+          "5+ years",
+          "25"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        74.30400085449219,
+        474.30999755859375,
+        395.20501708984375,
+        499.8699951171875
+      ],
+      "text": "Entitlement for part-time employees is prorated based on their\ncontracted hours."
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        72.02400207519531,
+        513.5499267578125,
+        168.7150421142578,
+        524.5899658203125
+      ],
+      "text": "3.3 Accrual Schedule"
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        72.02400207519531,
+        535.989990234375,
+        506.94476318359375,
+        561.5499877929688
+      ],
+      "text": "PTO is accrued on a monthly basis. For an employee with 18 days of annual entitlement, they will\naccrue 1.5 days of PTO for each full month of service."
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        72.02400207519531,
+        572.949951171875,
+        223.4650421142578,
+        583.989990234375
+      ],
+      "text": "3.4 Planning and Scheduling PTO"
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        90.02400207519531,
+        593.7801513671875,
+        518.8403930664062,
+        621.0999755859375
+      ],
+      "text": "•\nEmployees should request PTO at least two (2) weeks in advance for short leave (less than 5\ndays) and at least four (4) weeks in advance for long leave (5 days or more)."
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        90.02400207519531,
+        630.7701416015625,
+        492.7528076171875,
+        658.0599975585938
+      ],
+      "text": "•\nApproval is subject to business requirements, team schedules, and ensuring adequate\ncoverage."
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        90.02400207519531,
+        667.7301635742188,
+        509.21343994140625,
+        695.02001953125
+      ],
+      "text": "•\nDuring peak business periods or project deadlines, the company may implement blackout\nperiods where PTO requests may be restricted."
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        72.02400207519531,
+        706.419921875,
+        144.5950469970703,
+        717.4599609375
+      ],
+      "text": "3.5 Restrictions"
+    },
+    {
+      "type": "text",
+      "page": 6,
+      "bbox": [
+        90.02400207519531,
+        727.2501831054688,
+        406.2450256347656,
+        740.02001953125
+      ],
+      "text": "•\nPTO must be taken in minimum increments of a half-day (4 hours)."
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        90.02400207519531,
+        72.43020629882812,
+        521.7769165039062,
+        99.73998260498047
+      ],
+      "text": "•\nAn employee cannot have a negative PTO balance. Leave taken must not exceed the accrued\nbalance at the time of leave."
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        72.02400207519531,
+        111.13998413085938,
+        153.47503662109375,
+        122.17998504638672
+      ],
+      "text": "3.6 Case Example"
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        90.02400207519531,
+        131.97018432617188,
+        502.8401794433594,
+        159.13999938964844
+      ],
+      "text": "•\nScenario: Sarah, an employee with 3 years of service, wants to take a 10-day vacation to\ntravel."
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        90.02400207519531,
+        168.93020629882812,
+        518.8731079101562,
+        239.6599578857422
+      ],
+      "text": "•\nAction: Six weeks before her planned trip, Sarah checks her PTO balance in the HRIS, which\nshows she has 12 accrued days. She submits a leave request for 10 working days. Her\nmanager reviews the team's project schedule, sees that her absence will not cause a\ndisruption, and approves the request. Sarah sets up her out-of-office notification before she\nleaves."
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        72.02400207519531,
+        251.05996704101562,
+        137.51504516601562,
+        262.0999755859375
+      ],
+      "text": "4.0 Sick Leave"
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        72.02400207519531,
+        273.6499938964844,
+        128.51502990722656,
+        284.69000244140625
+      ],
+      "text": "4.1 Purpose"
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        72.02400207519531,
+        296.0899963378906,
+        503.76513671875,
+        321.64996337890625
+      ],
+      "text": "Sick leave is provided to allow employees to recover from their own illness or injury, or to attend\nnecessary medical appointments."
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        72.02400207519531,
+        333.04998779296875,
+        144.8350372314453,
+        344.0899963378906
+      ],
+      "text": "4.2 Entitlement"
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        72.02400207519531,
+        355.6099853515625,
+        517.0350341796875,
+        381.04998779296875
+      ],
+      "text": "All full-time employees are entitled to [e.g., 12] days of paid sick leave per leave year. This is not\naccrued and is available in full from the start of the leave year (or on a prorated basis upon joining)."
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        72.02400207519531,
+        392.5699768066406,
+        194.30503845214844,
+        403.6099853515625
+      ],
+      "text": "4.3 Notification Procedure"
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        90.02400207519531,
+        413.2801818847656,
+        507.8114318847656,
+        440.57000732421875
+      ],
+      "text": "•\nIf an employee is unable to work due to illness, they must notify their manager via phone\ncall, text, or email as early as possible, preferably before their scheduled start time."
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        90.02400207519531,
+        450.26019287109375,
+        517.3057250976562,
+        477.54998779296875
+      ],
+      "text": "•\nA formal leave request must be submitted in the HRIS on the same day or upon their return\nto work."
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        72.02400207519531,
+        489.0699768066406,
+        252.38504028320312,
+        500.1099853515625
+      ],
+      "text": "4.4 Medical Certification Requirements"
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        90.02400207519531,
+        509.7801818847656,
+        516.1356201171875,
+        537.0700073242188
+      ],
+      "text": "•\nFor an absence of three (3) or more consecutive days, an employee must provide a medical\ncertificate from a registered medical practitioner."
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        90.02400207519531,
+        546.7401733398438,
+        485.12408447265625,
+        574.030029296875
+      ],
+      "text": "•\nThe certificate should state the employee was unfit for duty and specify the dates of\nabsence. It should not contain confidential medical details."
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        90.02400207519531,
+        583.7001342773438,
+        520.5184326171875,
+        610.989990234375
+      ],
+      "text": "•\nThe company reserves the right to request a medical certificate for shorter absences if there\nis a pattern of frequent, short-term sickness."
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        72.02400207519531,
+        622.5399169921875,
+        179.51504516601562,
+        633.5799560546875
+      ],
+      "text": "4.5 Long-Term Sickness"
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        72.02400207519531,
+        644.97998046875,
+        520.7780151367188,
+        685.0599975585938
+      ],
+      "text": "If an employee requires an extended period of absence due to a serious illness or injury, they should\ncontact HR to discuss options, which may include extended sick leave, disability benefits, or an\nunpaid leave of absence."
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        72.02400207519531,
+        696.4599609375,
+        161.39503479003906,
+        707.5
+      ],
+      "text": "4.6 Return to Work"
+    },
+    {
+      "type": "text",
+      "page": 7,
+      "bbox": [
+        72.02400207519531,
+        718.8999633789062,
+        519.27294921875,
+        758.9760131835938
+      ],
+      "text": "For absences exceeding [e.g., 10] working days, a fitness-to-work certificate may be required before\nthe employee can resume their duties. This is to ensure the employee's well-being and a safe return\nto the workplace."
+    },
+    {
+      "type": "text",
+      "page": 8,
+      "bbox": [
+        72.02400207519531,
+        74.16000366210938,
+        153.47503662109375,
+        85.20000457763672
+      ],
+      "text": "4.7 Case Example"
+    },
+    {
+      "type": "text",
+      "page": 8,
+      "bbox": [
+        90.02400207519531,
+        94.89016723632812,
+        398.32501220703125,
+        107.65996551513672
+      ],
+      "text": "•\nScenario: John wakes up with a high fever and is unable to work."
+    },
+    {
+      "type": "text",
+      "page": 8,
+      "bbox": [
+        90.02400207519531,
+        117.45016479492188,
+        521.400634765625,
+        173.6599578857422
+      ],
+      "text": "•\nAction: At 8:00 AM, John calls his manager to inform her he is unwell and will not be coming\nin. His illness lasts for four days. Upon his return on the fifth day, he submits a sick leave\nrequest in the HRIS for the four days of absence and uploads a scanned copy of his doctor's\ncertificate as required."
+    },
+    {
+      "type": "text",
+      "page": 8,
+      "bbox": [
+        72.02400207519531,
+        207.61996459960938,
+        499.2608642578125,
+        233.1799774169922
+      ],
+      "text": "(This continues for all sections, building out the detailed content to reach the desired length and\ncomprehensiveness)"
+    },
+    {
+      "type": "text",
+      "page": 8,
+      "bbox": [
+        72.02400207519531,
+        244.57998657226562,
+        256.46502685546875,
+        255.61997985839844
+      ],
+      "text": "15.0 Frequently Asked Questions (FAQs)"
+    },
+    {
+      "type": "text",
+      "page": 8,
+      "bbox": [
+        72.02400207519531,
+        267.1700134277344,
+        506.07257080078125,
+        321.64996337890625
+      ],
+      "text": "Q1: How do I apply for leave?\nA: All leave must be applied for through the company's HRIS portal. Navigate to the \"Time Off\" or\n\"Leave Request\" section, select the type and dates of leave, and submit it for your manager's\napproval."
+    },
+    {
+      "type": "text",
+      "page": 8,
+      "bbox": [
+        72.02400207519531,
+        333.04998779296875,
+        524.1450805664062,
+        402.04998779296875
+      ],
+      "text": "Q2: Can my manager deny my PTO request?\nA: Yes. While we encourage all employees to take their PTO, approval is subject to business needs.\nYour manager may deny a request if it conflicts with critical deadlines, a major project, or if too many\nteam members have requested the same time off. Your manager must provide a reason for the\ndenial and should work with you to find an alternative time."
+    },
+    {
+      "type": "text",
+      "page": 8,
+      "bbox": [
+        72.02400207519531,
+        413.5699768066406,
+        512.188720703125,
+        482.5899963378906
+      ],
+      "text": "Q3: What happens if I fall sick while on PTO?\nA: If you become ill for three or more consecutive days during your PTO and can provide a valid\nmedical certificate, those days can be reclassified as Sick Leave. You must notify your manager and\nHR as soon as possible and update your leave request in the HRIS upon your return. The\ncorresponding PTO days will be credited back to your balance."
+    },
+    {
+      "type": "text",
+      "page": 8,
+      "bbox": [
+        72.02400207519531,
+        493.989990234375,
+        446.47503662109375,
+        519.5499877929688
+      ],
+      "text": "Q4: Do I get paid for public holidays?\nA: Yes, all designated public holidays are paid days off for all permanent employees."
+    },
+    {
+      "type": "text",
+      "page": 8,
+      "bbox": [
+        72.02400207519531,
+        530.949951171875,
+        491.98541259765625,
+        585.5499877929688
+      ],
+      "text": "Q5: What is the difference between Compassionate Leave and Bereavement Leave?\nA: Bereavement Leave is specifically for time off following the death of a family member.\nCompassionate Leave is for situations where you need to provide care and support to a family\nmember suffering from a serious illness or injury."
+    },
+    {
+      "type": "text",
+      "page": 8,
+      "bbox": [
+        72.02400207519531,
+        596.949951171875,
+        523.4384155273438,
+        651.4599609375
+      ],
+      "text": "Q6: Can I combine different types of leave?\nA: Yes, it is often possible to combine leave types. For example, you might combine PTO with a public\nholiday to extend your vacation. All such requests must be clearly indicated in the HRIS and are\nsubject to standard approval procedures."
+    },
+    {
+      "type": "text",
+      "page": 8,
+      "bbox": [
+        72.02400207519531,
+        662.97998046875,
+        170.15504455566406,
+        674.02001953125
+      ],
+      "text": "16.0 Revision History"
+    },
+    {
+      "type": "text",
+      "page": 8,
+      "bbox": [
+        74.30400085449219,
+        687.699951171875,
+        495.5550231933594,
+        698.739990234375
+      ],
+      "text": "Version Date of Revision Summary of Changes\nApproved By"
+    },
+    {
+      "type": "text",
+      "page": 8,
+      "bbox": [
+        74.30400085449219,
+        713.1399536132812,
+        518.2350463867188,
+        724.1799926757812
+      ],
+      "text": "1.0\nJan 1, 2024\nInitial release of the comprehensive 2024 Leave Policy. Board of Directors"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "id": "PTO_001",
+    "question": "How much advance notice is required for 4 days of PTO?",
+    "expected_keywords": [
+      "two weeks",
+      "2 weeks",
+      "14 days",
+      "fourteen days",
+      "14 calendar days",
+      "fourteen calendar days",
+      "two (2) weeks"
+    ],
+    "forbidden_keywords": ["four weeks"]
+  },
+  {
+    "id": "PTO_002",
+    "question": "How much advance notice is required for exactly 5 days of PTO?",
+    "expected_keywords": [
+      "four weeks",
+      "4 weeks",
+      "28 days",
+      "twenty-eight days",
+      "28 calendar days",
+      "twenty-eight calendar days",
+      "four (4) weeks"
+    ],
+    "forbidden_keywords": ["two weeks"]
+  },
+  {
+    "id": "PTO_003",
+    "question": "How much advance notice is required for 10 days of PTO?",
+    "expected_keywords": [
+      "four weeks",
+      "4 weeks",
+      "28 days",
+      "twenty-eight days",
+      "28 calendar days",
+      "twenty-eight calendar days",
+      "four (4) weeks"
+    ],
+    "forbidden_keywords": ["two weeks"]
+  },
+  {
+    "id": "PTO_004",
+    "question": "I am employee E101. Can I take 8 days of PTO?",
+    "expected_keywords": [
+      "not sufficient",
+      "insufficient PTO days",
+      "insufficient",
+      "not enough PTO days",
+      "not enough PTO",
+      "You cannot take 8 days"
+    ],
+    "forbidden_keywords": []
+  },
+  {
+    "id": "PTO_005",
+    "question": "I am employee E999. How many PTO days do I have?",
+    "expected_keywords": ["not found", "employee E999", "unable"],
+    "forbidden_keywords": ["you have 7", "you have 2"]
+  }
+]

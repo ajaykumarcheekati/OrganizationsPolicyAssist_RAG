@@ -1,0 +1,8 @@
+import tiktoken
+
+encoding = tiktoken.get_encoding("cl100k_base")
+
+text = "Employees with 5+ years of service receive 25 PTO days."
+
+print("Characters:", len(text))
+print("Tokens:", len(encoding.encode(text)))
