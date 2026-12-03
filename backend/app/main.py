@@ -1,12 +1,27 @@
 
 from fastapi import FastAPI
+from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
+from app.observability.tracing import setup_tracing
 from pydantic import BaseModel
+from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 
 from app.tools.integrated_hr_assistant import ask_assistant
 from app.tools.integrated_hr_assistant_mcp import ask_assistant_mcp
 
 app = FastAPI(title="Enterprise HR AI Assistant")
+tracer_provider = setup_tracing("hr-policy-fastapi")
+HTTPXClientInstrumentor().instrument()
 
+FastAPIInstrumentor.instrument_app(
+    app,
+    tracer_provider=tracer_provider
+)
+
+from opentelemetry.instrumentation.httpx import (
+    HTTPXClientInstrumentor,
+)
+
+HTTPXClientInstrumentor().instrument()
 
 class ChatRequest(BaseModel):
     question: str

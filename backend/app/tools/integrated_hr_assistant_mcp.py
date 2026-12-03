@@ -1,17 +1,33 @@
 
 import asyncio
 import json
-import sys
+import os
 
 from dotenv import load_dotenv
 from openai import AsyncOpenAI
+#import ClientSession from mcp.client.session
+from mcp.client.session import ClientSession
+from app.observability.logger import log_event
 
-from mcp import ClientSession, StdioServerParameters
-from mcp.client.stdio import stdio_client
+from mcp.client.streamable_http import streamable_http_client
 
+import time
+import uuid
+from opentelemetry import trace
+
+tracer = trace.get_tracer("hr-policy-assistant")
 
 load_dotenv()
 client = AsyncOpenAI()
+
+# USD per 1 million tokens.
+# Example rates only; configure for your actual model pricing.
+INPUT_PRICE_PER_MILLION = float(
+    os.getenv("LLM_INPUT_PRICE_PER_MILLION", "0.15")
+)
+OUTPUT_PRICE_PER_MILLION = float(
+    os.getenv("LLM_OUTPUT_PRICE_PER_MILLION", "0.60")
+)
 
 SYSTEM_PROMPT = (
     "For leave requests involving a specific number of days "
@@ -24,6 +40,11 @@ SYSTEM_PROMPT = (
 "explicitly explain that conflict using retrieved evidence. "
 )
 
+def calculate_llm_cost(input_tokens, output_tokens):
+    return (
+        input_tokens * INPUT_PRICE_PER_MILLION
+        + output_tokens * OUTPUT_PRICE_PER_MILLION
+    ) / 1_000_000
 
 def convert_mcp_tools(mcp_tools):
     """Convert MCP tool definitions to OpenAI tool definitions."""
@@ -61,15 +82,42 @@ def extract_tool_result(result):
         if block.type == "text"
     ])
 
+MCP_URL = "http://127.0.0.1:8001/mcp"
+
 
 async def ask_assistant_mcp(question: str):
+    with tracer.start_as_current_span(
+        "hr_assistant.process"
+    ) as span:
+        span.set_attribute("assistant.transport", "mcp-http")
+        span.set_attribute("assistant.model", "gpt-4o-mini")
 
-    server_params = StdioServerParameters(
-        command=sys.executable,
-        args=["-m", "app.mcp_server.hr_mcp_server"]
+        return await ask_assistant_mcp_impl(question)
+
+async def ask_assistant_mcp_impl(question: str):
+
+    request_id = str(uuid.uuid4())[:8]
+    current_span = trace.get_current_span()
+    span_context = current_span.get_span_context()
+
+    trace_id = format(span_context.trace_id, "032x")
+    request_start = time.perf_counter()
+
+    total_input_tokens = 0
+    total_output_tokens = 0
+
+    log_event(request_id, "request_started")
+    log_event(
+        request_id,
+        "request_started",
+        trace_id=trace_id
     )
 
-    async with stdio_client(server_params) as (read, write):
+    MCP_URL = "http://127.0.0.1:8001/mcp"
+
+    async with streamable_http_client(MCP_URL) as (
+        read, write, _
+    ):
         async with ClientSession(read, write) as session:
 
             await session.initialize()
@@ -78,10 +126,7 @@ async def ask_assistant_mcp(question: str):
             discovered = await session.list_tools()
             openai_tools = convert_mcp_tools(discovered.tools)
 
-            print(
-                "Discovered MCP tools:",
-                [tool.name for tool in discovered.tools]
-            )
+            #log_event(request_id, "mcp_tools_discovered", tools=[tool.name for tool in discovered.tools])
 
             messages = [
                 {"role": "system", "content": SYSTEM_PROMPT},
@@ -90,17 +135,74 @@ async def ask_assistant_mcp(question: str):
 
             for step in range(4):
 
-                response = await client.chat.completions.create(
-                    model="gpt-4o",
-                    messages=messages,
-                    tools=openai_tools,
-                    tool_choice="auto"
+                
+                llm_start = time.perf_counter()
+                with tracer.start_as_current_span(
+                    "openai.chat_completion"
+                ) as span:
+
+                    span.set_attribute("llm.model", "gpt-4o-mini")
+                    span.set_attribute("llm.step", step + 1)
+
+                    response = await client.chat.completions.create(
+                        model="gpt-4o-mini",
+                        messages=messages,
+                        tools=openai_tools,
+                        tool_choice="auto"
+                    )
+
+                    if response.usage:
+                        span.set_attribute(
+                            "llm.input_tokens",
+                            response.usage.prompt_tokens
+                        )
+                        span.set_attribute(
+                            "llm.output_tokens",
+                            response.usage.completion_tokens
+                        )
+
+                llm_latency = time.perf_counter() - llm_start
+
+                usage = response.usage
+                
+                if usage:
+                    total_input_tokens += usage.prompt_tokens
+                    total_output_tokens += usage.completion_tokens
+
+                estimated_cost = calculate_llm_cost(
+                    total_input_tokens,
+                    total_output_tokens
+                )
+                
+                log_event(
+                    request_id,
+                    # add counter here to differentiate multiple LLM calls in a single request
+                    "llm_completed step_{}".format(step + 1),
+                    model="gpt-4o-mini",
+                    latency_ms=round(llm_latency * 1000, 2),
+                    cost_status = "cost_estimated",
+                    cumulative_estimated_usd=estimated_cost,
+                    input_tokens=usage.prompt_tokens if usage else 0,
+                    output_tokens=usage.completion_tokens if usage else 0
                 )
 
                 message = response.choices[0].message
                 messages.append(message)
 
                 if not message.tool_calls:
+
+                    #log totals here, add totaled latency and cost
+                    total_latency = time.perf_counter() - request_start
+                    log_event(
+                        request_id,
+                        "request_completed",
+                        total_input_tokens=total_input_tokens,
+                        total_output_tokens=total_output_tokens,
+                        estimated_usd=estimated_cost,
+                        cost_status="cost_estimated",
+                        total_latency_ms=round(total_latency * 1000, 2)
+                    )
+                    
                     return message.content
 
                 for tool_call in message.tool_calls:
@@ -110,17 +212,40 @@ async def ask_assistant_mcp(question: str):
                         tool_call.function.arguments
                     )
 
-                    print("MCP TOOL CALLED:", tool_name, arguments)
+                    log_event(request_id, "mcp_tool_called", tool_name=tool_name)
 
-                    result = await session.call_tool(
-                        tool_name,
-                        arguments=arguments
+                    tool_start = time.perf_counter()
+
+                    with tracer.start_as_current_span(
+                        "mcp.call_tool"
+                    ) as span:
+
+                        span.set_attribute("mcp.tool_name", tool_name)
+
+                        result = await session.call_tool(
+                            tool_name,
+                            arguments=arguments
+                        )
+
+                        span.set_attribute(
+                            "mcp.success",
+                            not result.isError
+                        )
+
+                    tool_latency = time.perf_counter() - tool_start
+
+                    log_event(
+                        request_id,
+                        "mcp_tool_completed",
+                        tool_name=tool_name,
+                        latency_ms=round(tool_latency * 1000, 2),
+                        success=not result.isError
                     )
 
-                    if tool_name == "search_hr_policy":
-                        print("\n--- RETRIEVED POLICY EVIDENCE ---")
-                        print(extract_tool_result(result))
-                        print("--- END EVIDENCE ---\n")
+                    # if tool_name == "search_hr_policy":
+                    #     print("\n--- RETRIEVED POLICY EVIDENCE ---")
+                    #     print(extract_tool_result(result))
+                    #     print("--- END EVIDENCE ---\n")
 
                     messages.append({
                         "role": "tool",

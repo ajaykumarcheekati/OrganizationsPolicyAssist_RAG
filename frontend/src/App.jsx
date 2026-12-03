@@ -56,7 +56,7 @@ function App() {
     <div className="chat-container">
       <header>
         <h1>Enterprise HR AI Assistant</h1>
-        <p>Powered by RAG, tool calling and FastAPI</p>
+        <p>Powered by RAG, tool calling and FastAPI also MCP</p>
       </header>
 
       <div className="chat-messages">
