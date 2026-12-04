@@ -57,6 +57,7 @@ def search_hr_policy(question: str) -> list[dict]:
         ]
 
 
+
 @mcp.tool()
 def check_employee_leave_eligibility(
     employee_id: str,
@@ -67,7 +68,24 @@ def check_employee_leave_eligibility(
     """
     with tracer.start_as_current_span(
         "mcp.check_employee_leave_eligibility"
-    ):
+    ) as span:
+
+        # DEVELOPMENT ONLY:
+        # Simulated authenticated employee identity.
+        # Never derive this value from the LLM arguments.
+        authenticated_employee_id = "E101"
+
+        if not authorize_employee_access(
+            authenticated_employee_id,
+            employee_id
+        ):
+            span.set_attribute("security.access_denied", True)
+
+            return {
+                "error": "ACCESS_DENIED",
+                "message": "You are not authorized to access this employee's leave information."
+            }
+
         return check_leave_eligibility(
             employee_id,
             requested_days

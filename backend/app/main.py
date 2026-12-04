@@ -155,14 +155,22 @@ class MCPChatResponse(BaseModel):
 @app.post("/chat/mcp", response_model=MCPChatResponse)
 async def chat_with_mcp(request: MCPChatRequest):
     try:
-        answer = await ask_assistant_mcp(request.question)
+        # DEVELOPMENT ONLY:
+        # Simulates an authenticated E101 session.
+        authenticated_employee_id = "E101"
+
+        answer = await ask_assistant_mcp(
+            request.question,
+            authenticated_employee_id=authenticated_employee_id,
+        )
+
         return MCPChatResponse(answer=answer or "")
+
     except Exception:
-        # Log the full error on the server, not to the client.
         import logging
         logging.exception("MCP chat request failed")
+
         raise HTTPException(
             status_code=500,
             detail="Unable to process the MCP chat request."
         )
-

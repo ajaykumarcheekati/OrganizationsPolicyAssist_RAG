@@ -8,6 +8,10 @@ from openai import AsyncOpenAI
 #import ClientSession from mcp.client.session
 from mcp.client.session import ClientSession
 from app.observability.logger import log_event
+import httpx
+
+from app.security.identity import create_identity_token
+
 
 from mcp.client.streamable_http import streamable_http_client
 
@@ -39,6 +43,7 @@ SYSTEM_PROMPT = (
 "If the requested notice period conflicts with the policy, "
 "explicitly explain that conflict using retrieved evidence. "
 )
+
 
 def calculate_llm_cost(input_tokens, output_tokens):
     return (
@@ -85,16 +90,16 @@ def extract_tool_result(result):
 MCP_URL = "http://127.0.0.1:8001/mcp"
 
 
-async def ask_assistant_mcp(question: str):
+async def ask_assistant_mcp(question: str, authenticated_employee_id: str):
     with tracer.start_as_current_span(
         "hr_assistant.process"
     ) as span:
         span.set_attribute("assistant.transport", "mcp-http")
         span.set_attribute("assistant.model", "gpt-4o-mini")
 
-        return await ask_assistant_mcp_impl(question)
+        return await ask_assistant_mcp_impl(question, authenticated_employee_id)
 
-async def ask_assistant_mcp_impl(question: str):
+async def ask_assistant_mcp_impl(question: str, authenticated_employee_id: str):
 
     request_id = str(uuid.uuid4())[:8]
     current_span = trace.get_current_span()
@@ -114,149 +119,156 @@ async def ask_assistant_mcp_impl(question: str):
     )
 
     MCP_URL = "http://127.0.0.1:8001/mcp"
+    token = create_identity_token(authenticated_employee_id)
 
-    async with streamable_http_client(MCP_URL) as (
-        read, write, _
-    ):
-        async with ClientSession(read, write) as session:
+    http_client = httpx.AsyncClient(
+        headers={"Authorization": f"Bearer {token}"}
+    )
+    
+    async with http_client:
+        async with streamable_http_client(
+            MCP_URL,
+            http_client=http_client,
+        ) as (read, write, _):
+            async with ClientSession(read, write) as session:
 
-            await session.initialize()
+                await session.initialize()
 
-            # Discover MCP tools dynamically
-            discovered = await session.list_tools()
-            openai_tools = convert_mcp_tools(discovered.tools)
+                # Discover MCP tools dynamically
+                discovered = await session.list_tools()
+                openai_tools = convert_mcp_tools(discovered.tools)
 
-            #log_event(request_id, "mcp_tools_discovered", tools=[tool.name for tool in discovered.tools])
+                #log_event(request_id, "mcp_tools_discovered", tools=[tool.name for tool in discovered.tools])
 
-            messages = [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": question}
-            ]
+                messages = [
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": question}
+                ]
 
-            for step in range(4):
+                for step in range(4):
 
-                
-                llm_start = time.perf_counter()
-                with tracer.start_as_current_span(
-                    "openai.chat_completion"
-                ) as span:
-
-                    span.set_attribute("llm.model", "gpt-4o-mini")
-                    span.set_attribute("llm.step", step + 1)
-
-                    response = await client.chat.completions.create(
-                        model="gpt-4o-mini",
-                        messages=messages,
-                        tools=openai_tools,
-                        tool_choice="auto"
-                    )
-
-                    if response.usage:
-                        span.set_attribute(
-                            "llm.input_tokens",
-                            response.usage.prompt_tokens
-                        )
-                        span.set_attribute(
-                            "llm.output_tokens",
-                            response.usage.completion_tokens
-                        )
-
-                llm_latency = time.perf_counter() - llm_start
-
-                usage = response.usage
-                
-                if usage:
-                    total_input_tokens += usage.prompt_tokens
-                    total_output_tokens += usage.completion_tokens
-
-                estimated_cost = calculate_llm_cost(
-                    total_input_tokens,
-                    total_output_tokens
-                )
-                
-                log_event(
-                    request_id,
-                    # add counter here to differentiate multiple LLM calls in a single request
-                    "llm_completed step_{}".format(step + 1),
-                    model="gpt-4o-mini",
-                    latency_ms=round(llm_latency * 1000, 2),
-                    cost_status = "cost_estimated",
-                    cumulative_estimated_usd=estimated_cost,
-                    input_tokens=usage.prompt_tokens if usage else 0,
-                    output_tokens=usage.completion_tokens if usage else 0
-                )
-
-                message = response.choices[0].message
-                messages.append(message)
-
-                if not message.tool_calls:
-
-                    #log totals here, add totaled latency and cost
-                    total_latency = time.perf_counter() - request_start
-                    log_event(
-                        request_id,
-                        "request_completed",
-                        total_input_tokens=total_input_tokens,
-                        total_output_tokens=total_output_tokens,
-                        estimated_usd=estimated_cost,
-                        cost_status="cost_estimated",
-                        total_latency_ms=round(total_latency * 1000, 2)
-                    )
                     
-                    return message.content
-
-                for tool_call in message.tool_calls:
-
-                    tool_name = tool_call.function.name
-                    arguments = json.loads(
-                        tool_call.function.arguments
-                    )
-
-                    log_event(request_id, "mcp_tool_called", tool_name=tool_name)
-
-                    tool_start = time.perf_counter()
-
+                    llm_start = time.perf_counter()
                     with tracer.start_as_current_span(
-                        "mcp.call_tool"
+                        "openai.chat_completion"
                     ) as span:
 
-                        span.set_attribute("mcp.tool_name", tool_name)
+                        span.set_attribute("llm.model", "gpt-4o-mini")
+                        span.set_attribute("llm.step", step + 1)
 
-                        result = await session.call_tool(
-                            tool_name,
-                            arguments=arguments
+                        response = await client.chat.completions.create(
+                            model="gpt-4o-mini",
+                            messages=messages,
+                            tools=openai_tools,
+                            tool_choice="auto"
                         )
 
-                        span.set_attribute(
-                            "mcp.success",
-                            not result.isError
-                        )
+                        if response.usage:
+                            span.set_attribute(
+                                "llm.input_tokens",
+                                response.usage.prompt_tokens
+                            )
+                            span.set_attribute(
+                                "llm.output_tokens",
+                                response.usage.completion_tokens
+                            )
 
-                    tool_latency = time.perf_counter() - tool_start
+                    llm_latency = time.perf_counter() - llm_start
 
+                    usage = response.usage
+                    
+                    if usage:
+                        total_input_tokens += usage.prompt_tokens
+                        total_output_tokens += usage.completion_tokens
+
+                    estimated_cost = calculate_llm_cost(
+                        total_input_tokens,
+                        total_output_tokens
+                    )
+                    
                     log_event(
                         request_id,
-                        "mcp_tool_completed",
-                        tool_name=tool_name,
-                        latency_ms=round(tool_latency * 1000, 2),
-                        success=not result.isError
+                        # add counter here to differentiate multiple LLM calls in a single request
+                        "llm_completed step_{}".format(step + 1),
+                        model="gpt-4o-mini",
+                        latency_ms=round(llm_latency * 1000, 2),
+                        cost_status = "cost_estimated",
+                        cumulative_estimated_usd=estimated_cost,
+                        input_tokens=usage.prompt_tokens if usage else 0,
+                        output_tokens=usage.completion_tokens if usage else 0
                     )
 
-                    # if tool_name == "search_hr_policy":
-                    #     print("\n--- RETRIEVED POLICY EVIDENCE ---")
-                    #     print(extract_tool_result(result))
-                    #     print("--- END EVIDENCE ---\n")
+                    message = response.choices[0].message
+                    messages.append(message)
 
-                    messages.append({
-                        "role": "tool",
-                        "tool_call_id": tool_call.id,
-                        "content": extract_tool_result(result)
-                    })
+                    if not message.tool_calls:
 
-            return (
-                "Unable to complete the request "
-                "within the tool-call limit."
-            )
+                        #log totals here, add totaled latency and cost
+                        total_latency = time.perf_counter() - request_start
+                        log_event(
+                            request_id,
+                            "request_completed",
+                            total_input_tokens=total_input_tokens,
+                            total_output_tokens=total_output_tokens,
+                            estimated_usd=estimated_cost,
+                            cost_status="cost_estimated",
+                            total_latency_ms=round(total_latency * 1000, 2)
+                        )
+                        
+                        return message.content
+
+                    for tool_call in message.tool_calls:
+
+                        tool_name = tool_call.function.name
+                        arguments = json.loads(
+                            tool_call.function.arguments
+                        )
+
+                        log_event(request_id, "mcp_tool_called", tool_name=tool_name)
+
+                        tool_start = time.perf_counter()
+
+                        with tracer.start_as_current_span(
+                            "mcp.call_tool"
+                        ) as span:
+
+                            span.set_attribute("mcp.tool_name", tool_name)
+
+                            result = await session.call_tool(
+                                tool_name,
+                                arguments=arguments
+                            )
+
+                            span.set_attribute(
+                                "mcp.success",
+                                not result.isError
+                            )
+
+                        tool_latency = time.perf_counter() - tool_start
+
+                        log_event(
+                            request_id,
+                            "mcp_tool_completed",
+                            tool_name=tool_name,
+                            latency_ms=round(tool_latency * 1000, 2),
+                            success=not result.isError
+                        )
+
+                        # if tool_name == "search_hr_policy":
+                        #     print("\n--- RETRIEVED POLICY EVIDENCE ---")
+                        #     print(extract_tool_result(result))
+                        #     print("--- END EVIDENCE ---\n")
+
+                        messages.append({
+                            "role": "tool",
+                            "tool_call_id": tool_call.id,
+                            "content": extract_tool_result(result)
+                        })
+
+                return (
+                    "Unable to complete the request "
+                    "within the tool-call limit."
+                )
 
 
 if __name__ == "__main__":
