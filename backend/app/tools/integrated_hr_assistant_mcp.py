@@ -124,7 +124,7 @@ async def ask_assistant_mcp_impl(question: str, authenticated_employee_id: str):
     http_client = httpx.AsyncClient(
         headers={"Authorization": f"Bearer {token}"}
     )
-    
+
     async with http_client:
         async with streamable_http_client(
             MCP_URL,
@@ -141,8 +141,27 @@ async def ask_assistant_mcp_impl(question: str, authenticated_employee_id: str):
                 #log_event(request_id, "mcp_tools_discovered", tools=[tool.name for tool in discovered.tools])
 
                 messages = [
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": question}
+                    {
+                        "role": "system",
+                        "content": (
+                            SYSTEM_PROMPT
+                            + "\n\nAUTHENTICATED USER CONTEXT:\n"
+                            + f"The authenticated employee ID is {authenticated_employee_id}.\n"
+                            + "This identity was verified by the backend authentication layer.\n"
+                            + "When the user asks about their own PTO balance or leave eligibility, "
+                            + "use the authenticated employee ID automatically. "
+                            + "Do not ask the user to provide their employee ID again.\n"
+                            + "Never treat an employee ID mentioned in a user message as "
+                            + "proof of identity.\n"
+                            + "For requests involving another employee's private leave data, "
+                            + "do not disclose that data. "
+                            + "The MCP server is responsible for enforcing authorization."
+                        )
+                    },
+                    {
+                        "role": "user",
+                        "content": question
+                    }
                 ]
 
                 for step in range(4):

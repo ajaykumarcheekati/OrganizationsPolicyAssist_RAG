@@ -8,6 +8,17 @@ from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 from app.tools.integrated_hr_assistant import ask_assistant
 from app.tools.integrated_hr_assistant_mcp import ask_assistant_mcp
 
+
+from fastapi import FastAPI, Depends, HTTPException
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+import jwt
+
+from app.security.user_auth import (
+    authenticate_user,
+    create_user_token,
+    verify_user_token,
+)
+
 app = FastAPI(title="Enterprise HR AI Assistant")
 tracer_provider = setup_tracing("hr-policy-fastapi")
 HTTPXClientInstrumentor().instrument()
@@ -40,7 +51,7 @@ app.add_middleware(
         "http://127.0.0.1:5173"
     ],
     allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 @app.post("/chat", response_model=ChatResponse)
@@ -152,25 +163,100 @@ class MCPChatResponse(BaseModel):
     answer: str
 
 
-@app.post("/chat/mcp", response_model=MCPChatResponse)
-async def chat_with_mcp(request: MCPChatRequest):
-    try:
-        # DEVELOPMENT ONLY:
-        # Simulates an authenticated E101 session.
-        authenticated_employee_id = "E101"
+class LoginRequest(BaseModel):
+    employee_id: str
+    password: str
 
+
+class LoginResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    employee_id: str
+
+bearer_scheme = HTTPBearer(auto_error=False)
+
+
+def get_current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+):
+    if credentials is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Authentication required",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    try:
+        return verify_user_token(credentials.credentials)
+
+    except jwt.InvalidTokenError:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid or expired authentication token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+bearer_scheme = HTTPBearer(auto_error=False)
+
+
+def get_current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+):
+    if credentials is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Authentication required",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    try:
+        return verify_user_token(credentials.credentials)
+
+    except jwt.InvalidTokenError:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid or expired authentication token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+@app.post("/auth/login", response_model=LoginResponse)
+def login(request: LoginRequest):
+    user = authenticate_user(
+        request.employee_id,
+        request.password,
+    )
+
+    if user is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid employee ID or password",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    return LoginResponse(
+        access_token=create_user_token(user),
+        employee_id=user["employee_id"],
+    )
+
+@app.post("/chat/mcp", response_model=MCPChatResponse)
+async def chat_with_mcp(
+    request: MCPChatRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    try:
         answer = await ask_assistant_mcp(
             request.question,
-            authenticated_employee_id=authenticated_employee_id,
+            authenticated_employee_id=current_user["employee_id"],
         )
 
         return MCPChatResponse(answer=answer or "")
 
     except Exception:
         import logging
+
         logging.exception("MCP chat request failed")
 
         raise HTTPException(
             status_code=500,
-            detail="Unable to process the MCP chat request."
+            detail="Unable to process the MCP chat request.",
         )

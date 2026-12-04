@@ -1,0 +1,113 @@
+﻿|-- _data
+    |-- company_hr_policy.txt
+    |-- engineering_standards.txt
+    |-- onboarding_guide.txt
+    |-- product_knowledge_base.txt
+    |-- security_policy.txt
+|-- backend
+    |-- app
+        |-- evaluation
+            |-- __init__.py
+            |-- eval_dataset.py
+            |-- hr_policy_test_cases.json
+            |-- run_eval.py
+            |-- run_evals.py
+        |-- ingestion
+            |-- __init__.py
+            |-- intelligent_child_packer.py
+            |-- parent_child_chunker.py
+            |-- pdf_parser.py
+            |-- pdf_parser_v1.py
+            |-- section_chunker.py
+            |-- structured_child_chunker.py
+            |-- structured_splitter.py
+            |-- test
+        |-- mcp_server
+            |-- __init__.py
+            |-- hr_mcp_server.py
+            |-- test_mcp_client.py
+        |-- observability
+            |-- __init__.py
+            |-- logger.py
+            |-- tracing.py
+            |-- tracing_console_based.py
+        |-- rag
+            |-- __init__.py
+            |-- placeholder_guard.py
+            |-- policy_rag.py
+        |-- retrieval
+            |-- __init__.py
+            |-- hybrid_policy.py
+            |-- index_policy.py
+            |-- rerank_policy.py
+            |-- retrieve_policy.py
+        |-- security
+            |-- __init__.py
+            |-- identity.py
+            |-- mcp_token_verifier.py
+        |-- tools
+            |-- __init__.py
+            |-- employee_service.py
+            |-- integrated_hr_assistant.py
+            |-- integrated_hr_assistant_mcp.py
+            |-- leave_eligibility.py
+            |-- tool_calling_demo.py
+        |-- workflows
+            |-- __init__.py
+            |-- leave_approval_workflow.py
+            |-- leave_workflow.py
+        |-- main.py
+    |-- data
+    |-- tests
+        |-- __init__.py
+        |-- test_pdf_parser.py
+|-- data
+    |-- evaluation
+        |-- results.csv
+    |-- parsed
+        |-- leave_policy.json
+        |-- leave_policy_chunks.json
+        |-- leave_policy_chunks_v1.json
+        |-- leave_policy_packed_children.json
+        |-- leave_policy_parent_child.json
+        |-- leave_policy_parent_child_v1.json
+        |-- leave_policy_structured.json
+        |-- leave_policy_structured_children.json
+        |-- leave_structured.json
+    |-- sample_policies
+        |-- Compensation and Payroll Guide.pdf
+        |-- Employee Handbook 2024.pdf
+        |-- Exit and Resignation Procedure.pdf
+        |-- Grievance_and_Escalation_Procedure.pdf
+        |-- Health and Insurance Benefits .pdf
+        |-- Leave Policy.pdf
+        |-- Onboarding_and_Joining_Guide.pdf
+        |-- Performance Review and Appraisal Policy.pdf
+        |-- Remote and Hybrid Work Policy.pdf
+        |-- Travel and Expense Reimbursement .pdf
+|-- frontend
+    |-- public
+        |-- favicon.svg
+        |-- icons.svg
+    |-- src
+        |-- assets
+            |-- hero.png
+            |-- react.svg
+            |-- vite.svg
+        |-- App.css
+        |-- App.jsx
+        |-- index.css
+        |-- main.jsx
+    |-- .gitignore
+    |-- .oxlintrc.json
+    |-- index.html
+    |-- package.json
+    |-- package-lock.json
+    |-- README.md
+    |-- vite.config.js
+|-- .gitignore
+|-- package-lock.json
+|-- project_structure.txt
+|-- rag_pipeline.py
+|-- README.md
+|-- requirements.txt
