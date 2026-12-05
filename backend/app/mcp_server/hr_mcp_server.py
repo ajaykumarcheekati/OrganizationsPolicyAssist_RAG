@@ -35,7 +35,8 @@ from starlette.responses import JSONResponse
 
 from mcp.server.fastmcp import Context
 from mcp.server.auth.middleware.auth_context import get_access_token
-
+from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 from app.security.identity import verify_identity_token
 
 tracer = trace.get_tracer("hr-policy-mcp-server")
@@ -49,6 +50,14 @@ mcp = FastMCP(
         issuer_url="http://127.0.0.1:8000",
         resource_server_url="http://127.0.0.1:8001",
         required_scopes=["hr:leave:read"],
+    ),
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[
+            "mcp:8001",
+            "localhost:8001",
+            "127.0.0.1:8001",
+        ],
     ),
 )
 
@@ -206,6 +215,6 @@ if __name__ == "__main__":
     # Run the instrumented application on the existing port.
     uvicorn.run(
         instrumented_app,
-        host="127.0.0.1",
+        host="0.0.0.0",
         port=8001
     )

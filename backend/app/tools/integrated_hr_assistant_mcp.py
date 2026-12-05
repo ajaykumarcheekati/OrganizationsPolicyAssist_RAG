@@ -87,7 +87,7 @@ def extract_tool_result(result):
         if block.type == "text"
     ])
 
-MCP_URL = "http://127.0.0.1:8001/mcp"
+MCP_URL = "http://mcp:8001/mcp"
 
 
 async def ask_assistant_mcp(question: str, authenticated_employee_id: str):
@@ -118,7 +118,7 @@ async def ask_assistant_mcp_impl(question: str, authenticated_employee_id: str):
         trace_id=trace_id
     )
 
-    MCP_URL = "http://127.0.0.1:8001/mcp"
+    MCP_URL = "http://mcp:8001/mcp"
     token = create_identity_token(authenticated_employee_id)
 
     http_client = httpx.AsyncClient(

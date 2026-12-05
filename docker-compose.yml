@@ -1,0 +1,48 @@
+services:
+  fastapi:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: >
+      uvicorn app.main:app
+      --host 0.0.0.0
+      --port 8000
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      MCP_URL: http://mcp:8001/mcp
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - mcp
+      - jaeger
+    restart: unless-stopped
+
+  mcp:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: >
+      python -m app.mcp_server.hr_mcp_server
+    ports:
+      - "8001:8001"
+    env_file:
+      - ./backend/.env
+    environment:
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - jaeger
+    restart: unless-stopped
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.76.0
+    ports:
+      - "16686:16686"
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    restart: unless-stopped
