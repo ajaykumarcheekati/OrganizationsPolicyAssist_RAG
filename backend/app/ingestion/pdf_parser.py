@@ -93,10 +93,10 @@ def extract_structured_document(pdf_path):
 
 if __name__ == "__main__":
     result = extract_structured_document(
-        "data/sample_policies/Leave Policy.pdf"
+        "data/sample_policies/Leave Policy_updated.pdf"
     )
 
-    output = Path("data/parsed/leave_structured.json")
+    output = Path("data/parsed/leave_policy_structured_unified.json")
     output.parent.mkdir(parents=True, exist_ok=True)
 
     output.write_text(

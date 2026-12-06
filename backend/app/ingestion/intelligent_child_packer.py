@@ -10,8 +10,8 @@ from structured_splitter import (
     token_count
 )
 
-INPUT = Path("data/parsed/leave_policy_chunks.json")
-OUTPUT = Path("data/parsed/leave_policy_packed_children.json")
+INPUT = Path("data/parsed/leave_policy_chunks_updated.json")
+OUTPUT = Path("data/parsed/leave_policy_packed_children_updated.json")
 
 MAX_TOKENS = 500
 

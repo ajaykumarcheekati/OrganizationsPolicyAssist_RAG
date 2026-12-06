@@ -1,5 +1,5 @@
 {
-  "document": "Leave Policy.pdf",
+  "document": "Leave Policy_updated.pdf",
   "elements": [
     {
       "type": "text",
@@ -1314,32 +1314,32 @@
       "type": "text",
       "page": 5,
       "bbox": [
-        90.02400207519531,
+        90.02100372314453,
         361.8002014160156,
-        511.87176513671875,
+        501.18115234375,
         389.0899963378906
       ],
-      "text": "•\nPaid Time Off (PTO): A maximum of [e.g., 5] days of unused PTO can be carried forward to\nthe next leave year."
+      "text": "•\nPaid Time Off (PTO): A maximum of 5 days of unused PTO can be carried forward to the\nnext leave year."
     },
     {
       "type": "text",
       "page": 5,
       "bbox": [
-        90.02400207519531,
-        398.88018798828125,
-        521.3521118164062,
-        426.04998779296875
+        90.02100372314453,
+        398.87017822265625,
+        521.3485107421875,
+        426.03997802734375
       ],
-      "text": "•\nSick Leave: Unused sick leave may be carried forward up to a maximum accumulation cap of\n[e.g., 45] days to support employees during prolonged illness."
+      "text": "•\nSick Leave: Unused sick leave may be carried forward up to a maximum accumulation cap of\n45 days to support employees during prolonged illness."
     },
     {
       "type": "text",
       "page": 5,
       "bbox": [
-        90.02400207519531,
-        435.8601989746094,
-        486.5926513671875,
-        463.0299987792969
+        90.02100372314453,
+        435.8501892089844,
+        486.58868408203125,
+        463.0199890136719
       ],
       "text": "•\nCarried-forward leave must be utilized within the first quarter (by March 31st) of the\nsubsequent year, after which it will lapse."
     },
@@ -1360,7 +1360,7 @@
       "bbox": [
         72.02400207519531,
         496.989990234375,
-        525.118896484375,
+        525.1187744140625,
         551.5899658203125
       ],
       "text": "The company's policy is to encourage employees to take time off to rest. Therefore, encashment of\nleave is generally not permitted during the course of employment. Upon separation from the\ncompany, an employee's accrued and unused PTO will be paid out in their final settlement, subject to\nlocal laws."
@@ -1426,7 +1426,7 @@
       "bbox": [
         72.02400207519531,
         689.97998046875,
-        512.6182250976562,
+        512.6181640625,
         744.4599609375
       ],
       "text": "An employee serving their notice period is generally not permitted to take any leave, except in the\ncase of a verified medical emergency. The manager, in consultation with HR, may approve pre-\nplanned leave on a case-by-case basis. The company reserves the right to extend the notice period\nfor any leave taken."
@@ -1686,7 +1686,7 @@
       "bbox": [
         90.02400207519531,
         131.97018432617188,
-        502.8401794433594,
+        502.84027099609375,
         159.13999938964844
       ],
       "text": "•\nScenario: Sarah, an employee with 3 years of service, wants to take a 10-day vacation to\ntravel."
@@ -1697,7 +1697,7 @@
       "bbox": [
         90.02400207519531,
         168.93020629882812,
-        518.8731079101562,
+        518.8734741210938,
         239.6599578857422
       ],
       "text": "•\nAction: Six weeks before her planned trip, Sarah checks her PTO balance in the HRIS, which\nshows she has 12 accrued days. She submits a leave request for 10 working days. Her\nmanager reviews the team's project schedule, sees that her absence will not cause a\ndisruption, and approves the request. Sarah sets up her out-of-office notification before she\nleaves."
@@ -1706,9 +1706,9 @@
       "type": "text",
       "page": 7,
       "bbox": [
-        72.02400207519531,
+        72.0199966430664,
         251.05996704101562,
-        137.51504516601562,
+        137.51104736328125,
         262.0999755859375
       ],
       "text": "4.0 Sick Leave"
@@ -1717,10 +1717,10 @@
       "type": "text",
       "page": 7,
       "bbox": [
-        72.02400207519531,
-        273.6499938964844,
-        128.51502990722656,
-        284.69000244140625
+        72.0199966430664,
+        273.6479797363281,
+        128.5110321044922,
+        284.68798828125
       ],
       "text": "4.1 Purpose"
     },
@@ -1728,10 +1728,10 @@
       "type": "text",
       "page": 7,
       "bbox": [
-        72.02400207519531,
-        296.0899963378906,
-        503.76513671875,
-        321.64996337890625
+        72.0199966430664,
+        296.0859680175781,
+        503.76116943359375,
+        321.64300537109375
       ],
       "text": "Sick leave is provided to allow employees to recover from their own illness or injury, or to attend\nnecessary medical appointments."
     },
@@ -1739,10 +1739,10 @@
       "type": "text",
       "page": 7,
       "bbox": [
-        72.02400207519531,
-        333.04998779296875,
-        144.8350372314453,
-        344.0899963378906
+        72.0199966430664,
+        333.0409851074219,
+        144.83103942871094,
+        344.08099365234375
       ],
       "text": "4.2 Entitlement"
     },
@@ -1750,21 +1750,21 @@
       "type": "text",
       "page": 7,
       "bbox": [
-        72.02400207519531,
-        355.6099853515625,
-        517.0350341796875,
-        381.04998779296875
+        72.0199966430664,
+        355.59698486328125,
+        510.4006652832031,
+        381.03399658203125
       ],
-      "text": "All full-time employees are entitled to [e.g., 12] days of paid sick leave per leave year. This is not\naccrued and is available in full from the start of the leave year (or on a prorated basis upon joining)."
+      "text": "All full-time employees are entitled to 12 days of paid sick leave per leave year. This is not accrued\nand is available in full from the start of the leave year (or on a prorated basis upon joining)."
     },
     {
       "type": "text",
       "page": 7,
       "bbox": [
-        72.02400207519531,
-        392.5699768066406,
-        194.30503845214844,
-        403.6099853515625
+        72.0199966430664,
+        392.5519714355469,
+        194.30104064941406,
+        403.59197998046875
       ],
       "text": "4.3 Notification Procedure"
     },
@@ -1838,9 +1838,9 @@
       "type": "text",
       "page": 7,
       "bbox": [
-        72.02400207519531,
+        72.0199966430664,
         622.5399169921875,
-        179.51504516601562,
+        179.51104736328125,
         633.5799560546875
       ],
       "text": "4.5 Long-Term Sickness"
@@ -1849,10 +1849,10 @@
       "type": "text",
       "page": 7,
       "bbox": [
-        72.02400207519531,
-        644.97998046875,
-        520.7780151367188,
-        685.0599975585938
+        72.0199966430664,
+        644.9779663085938,
+        520.7739868164062,
+        685.052978515625
       ],
       "text": "If an employee requires an extended period of absence due to a serious illness or injury, they should\ncontact HR to discuss options, which may include extended sick leave, disability benefits, or an\nunpaid leave of absence."
     },
@@ -1860,10 +1860,10 @@
       "type": "text",
       "page": 7,
       "bbox": [
-        72.02400207519531,
-        696.4599609375,
-        161.39503479003906,
-        707.5
+        72.0199966430664,
+        696.450927734375,
+        161.3910369873047,
+        707.490966796875
       ],
       "text": "4.6 Return to Work"
     },
@@ -1871,12 +1871,12 @@
       "type": "text",
       "page": 7,
       "bbox": [
-        72.02400207519531,
-        718.8999633789062,
-        519.27294921875,
-        758.9760131835938
+        72.0199966430664,
+        718.887939453125,
+        520.8401489257812,
+        758.9639892578125
       ],
-      "text": "For absences exceeding [e.g., 10] working days, a fitness-to-work certificate may be required before\nthe employee can resume their duties. This is to ensure the employee's well-being and a safe return\nto the workplace."
+      "text": "For absences exceeding 10 working days, a fitness-to-work certificate may be required before the\nemployee can resume their duties. This is to ensure the employee's well-being and a safe return to\nthe workplace."
     },
     {
       "type": "text",

@@ -7,13 +7,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 CHROMA_PATH = PROJECT_ROOT / "data" / "chroma_db"
     
 CHILDREN_PATH = Path(
-    PROJECT_ROOT / "data/parsed/leave_policy_packed_children.json"
+    PROJECT_ROOT / "data/parsed/leave_policy_packed_children_updated.json"
 )
 PARENTS_PATH = Path(
-    PROJECT_ROOT / "data/parsed/leave_policy_chunks.json"
+    PROJECT_ROOT / "data/parsed/leave_policy_chunks_updated.json"
 )
 DB_PATH = str(CHROMA_PATH)
-COLLECTION = "leave_policy_v2"
+COLLECTION = "leave_policy_v3"
 
 
 def main():

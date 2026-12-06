@@ -3,8 +3,8 @@ import re
 import hashlib
 from pathlib import Path
 
-INPUT = Path("data/parsed/leave_policy_structured.json")
-OUTPUT = Path("data/parsed/leave_policy_chunks.json")
+INPUT = Path("data/parsed/leave_policy_structured_unified.json")
+OUTPUT = Path("data/parsed/leave_policy_chunks_updated.json")
 
 # Numbered headings such as 3.0, 3.2, 3.2.1
 HEADING_PATTERN = re.compile(

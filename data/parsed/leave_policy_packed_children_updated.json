@@ -1,0 +1,1119 @@
+[
+  {
+    "child_id": "88a6ae8bcd993099bd7f",
+    "parent_id": "e7d6bfbf3a21fa0661ac",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "unclassified",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Unclassified\n\n[Resilience X]\n\nLeave Policy 2024\n\nEffective Date: January 1, 2024\nPolicy ID: HR-LP-2024-V1.0\nApproved By: Board of Directors",
+    "token_count": 56,
+    "pages": [
+      1
+    ],
+    "sources": [
+      {
+        "page": 1,
+        "bbox": [
+          72.02400207519531,
+          74.16000366210938,
+          135.8350372314453,
+          85.20000457763672
+        ],
+        "element_index": 0
+      },
+      {
+        "page": 1,
+        "bbox": [
+          72.02400207519531,
+          96.61996459960938,
+          154.67503356933594,
+          107.65996551513672
+        ],
+        "element_index": 1
+      },
+      {
+        "page": 1,
+        "bbox": [
+          72.02400207519531,
+          119.17996215820312,
+          219.6250457763672,
+          159.13999938964844
+        ],
+        "element_index": 2
+      }
+    ]
+  },
+  {
+    "child_id": "6eb08267231c6ded92a7",
+    "parent_id": "187f6c7df6b49d5ed516",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "1.1",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Purpose and Scope\n\nThis document outlines the official leave policies and procedures for all employees of [Resilience X]. The purpose of this policy is to provide a clear, fair, and consistent framework for managing\nemployee time off. It ensures that employees understand their entitlements and the processes they\nmust follow to request and take leave. This policy is designed to support employee well-being while\n\nensuring operational continuity and business needs are met. This document supersedes all previous\nleave policies, whether written or verbal.",
+    "token_count": 113,
+    "pages": [
+      3,
+      4
+    ],
+    "sources": [
+      {
+        "page": 3,
+        "bbox": [
+          72.02400207519531,
+          704.0199584960938,
+          518.2938842773438,
+          758.4959716796875
+        ],
+        "element_index": 89
+      },
+      {
+        "page": 4,
+        "bbox": [
+          72.02400207519531,
+          74.16000366210938,
+          518.757568359375,
+          99.73998260498047
+        ],
+        "element_index": 90
+      }
+    ]
+  },
+  {
+    "child_id": "cf339a9625d6df66fcd0",
+    "parent_id": "b433e120e4041e78a29f",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "1.2",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Our Philosophy on Work-Life Balance\n\nAt [Resilience X], we recognize that our employees are our most valuable asset. We are committed to\nfostering a supportive work environment that promotes a healthy work-life balance. We believe that\nadequate rest and time away from work are essential for employee health, morale, engagement, and\nproductivity. Our leave policies are designed to provide employees with the flexibility to manage\npersonal and family needs, pursue personal interests, and recharge.",
+    "token_count": 107,
+    "pages": [
+      4
+    ],
+    "sources": [
+      {
+        "page": 4,
+        "bbox": [
+          72.02400207519531,
+          133.69998168945312,
+          524.3800659179688,
+          202.6999969482422
+        ],
+        "element_index": 92
+      }
+    ]
+  },
+  {
+    "child_id": "7574cbc11fe3a8cc717c",
+    "parent_id": "ed73c3a4199f4887c71c",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "1.3",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Applicability\n\nThis policy applies to all full-time and part-time permanent employees of [Resilience X]. Contractual,\ntemporary, and intern staff may have different leave entitlements as specified in their individual\nemployment agreements. Specific provisions may vary based on local labor laws in the jurisdictions\nwhere we operate. In case of any conflict, local law shall prevail.",
+    "token_count": 83,
+    "pages": [
+      4
+    ],
+    "sources": [
+      {
+        "page": 4,
+        "bbox": [
+          72.02400207519531,
+          236.54000854492188,
+          520.8595581054688,
+          291.16998291015625
+        ],
+        "element_index": 94
+      }
+    ]
+  },
+  {
+    "child_id": "4a19efa3849ae1df6b67",
+    "parent_id": "079fd081cb6e99647cf6",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "1.4",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Key Definitions\n\n•\nEmployee: Any individual employed by [Resilience X] on a full-time or part-time permanent\nbasis.\n\n•\nManager: An employee with direct supervisory responsibility for other employees.\n\n•\nHR Department: The Human Resources department of [Resilience X].\n\n•\nHRIS: The Human Resources Information System (e.g., Workday, SAP SuccessFactors) used for\nmanaging employee data, including leave requests and balances.\n\n•\nLeave Year: The official 12-month period for which leave is calculated, running from January\n1st to December 31st.\n\n•\nAccrual: The process of earning leave credits over time.\n\n•\nMedical Practitioner: A licensed and registered doctor or healthcare professional.",
+    "token_count": 162,
+    "pages": [
+      4
+    ],
+    "sources": [
+      {
+        "page": 4,
+        "bbox": [
+          90.02400207519531,
+          323.4001770019531,
+          517.1209106445312,
+          350.57000732421875
+        ],
+        "element_index": 96
+      },
+      {
+        "page": 4,
+        "bbox": [
+          90.02400207519531,
+          360.3601989746094,
+          478.6350402832031,
+          373.1300048828125
+        ],
+        "element_index": 97
+      },
+      {
+        "page": 4,
+        "bbox": [
+          90.02400207519531,
+          382.8002014160156,
+          418.84503173828125,
+          395.57000732421875
+        ],
+        "element_index": 98
+      },
+      {
+        "page": 4,
+        "bbox": [
+          90.02400207519531,
+          405.3601989746094,
+          525.6607666015625,
+          432.5299987792969
+        ],
+        "element_index": 99
+      },
+      {
+        "page": 4,
+        "bbox": [
+          90.02400207519531,
+          442.3401794433594,
+          519.9517211914062,
+          469.6300048828125
+        ],
+        "element_index": 100
+      },
+      {
+        "page": 4,
+        "bbox": [
+          90.02400207519531,
+          479.3002014160156,
+          357.5250244140625,
+          492.07000732421875
+        ],
+        "element_index": 101
+      },
+      {
+        "page": 4,
+        "bbox": [
+          90.02400207519531,
+          501.74017333984375,
+          474.5550231933594,
+          514.5099487304688
+        ],
+        "element_index": 102
+      }
+    ]
+  },
+  {
+    "child_id": "780e66c03ade8234f550",
+    "parent_id": "f2be7086e23d4b17b20f",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "2.1",
+    "text": "Document: Leave Policy_updated.pdf\nSection: General Leave Provisions > The Leave Year\n\nThe leave year at [Resilience X] is the calendar year, commencing on January 1st and ending on\nDecember 31st. Leave entitlements are calculated based on this period. For employees joining mid-\nyear, leave entitlement will be prorated for the remainder of the leave year.",
+    "token_count": 81,
+    "pages": [
+      4
+    ],
+    "sources": [
+      {
+        "page": 4,
+        "bbox": [
+          72.02400207519531,
+          571.0299682617188,
+          514.67822265625,
+          610.989990234375
+        ],
+        "element_index": 105
+      }
+    ]
+  },
+  {
+    "child_id": "a36403806b8d8908e35c",
+    "parent_id": "525f087d8524d9cd25fd",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "2.2",
+    "text": "Document: Leave Policy_updated.pdf\nSection: General Leave Provisions > Procedure for Requesting Leave\n\n•\nAll leave requests, with the exception of sudden emergencies like sickness, must be\nsubmitted in advance through the company's designated HRIS portal.\n\n•\nEmployees must provide the type of leave requested, start date, end date, and any relevant\ncomments for the approver.\n\n•\nVerbal or email requests are not considered official submissions but may be used for initial\ncommunication, especially in emergencies. An official HRIS request must follow as soon as\npracticable.",
+    "token_count": 117,
+    "pages": [
+      4
+    ],
+    "sources": [
+      {
+        "page": 4,
+        "bbox": [
+          90.02400207519531,
+          643.2501831054688,
+          481.08367919921875,
+          670.5399780273438
+        ],
+        "element_index": 107
+      },
+      {
+        "page": 4,
+        "bbox": [
+          90.02400207519531,
+          680.2101440429688,
+          517.50439453125,
+          707.5
+        ],
+        "element_index": 108
+      },
+      {
+        "page": 4,
+        "bbox": [
+          90.02400207519531,
+          717.170166015625,
+          513.5191650390625,
+          758.9760131835938
+        ],
+        "element_index": 109
+      }
+    ]
+  },
+  {
+    "child_id": "551a90a504cca63190bd",
+    "parent_id": "c5217bf210ed02e16b08",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "2.3",
+    "text": "Document: Leave Policy_updated.pdf\nSection: General Leave Provisions > Approval Workflow\n\n•\nLeave requests submitted via the HRIS are routed directly to the employee's line manager for\napproval.\n\n•\nManagers are responsible for reviewing leave requests in a timely manner, considering team\nworkload, project deadlines, and overall business needs.\n\n•\nIf a manager is unavailable, a designated alternate approver will handle the request.\n\n•\nEmployees will receive an automated notification once their leave is approved or rejected. If\nrejected, the manager must provide a reason.",
+    "token_count": 113,
+    "pages": [
+      5
+    ],
+    "sources": [
+      {
+        "page": 5,
+        "bbox": [
+          90.02400207519531,
+          94.89016723632812,
+          524.30517578125,
+          122.17998504638672
+        ],
+        "element_index": 111
+      },
+      {
+        "page": 5,
+        "bbox": [
+          90.02400207519531,
+          131.97018432617188,
+          521.3135375976562,
+          159.13999938964844
+        ],
+        "element_index": 112
+      },
+      {
+        "page": 5,
+        "bbox": [
+          90.02400207519531,
+          168.93020629882812,
+          484.8750305175781,
+          181.6999969482422
+        ],
+        "element_index": 113
+      },
+      {
+        "page": 5,
+        "bbox": [
+          90.02400207519531,
+          191.37020874023438,
+          520.849609375,
+          218.6599578857422
+        ],
+        "element_index": 114
+      }
+    ]
+  },
+  {
+    "child_id": "57131aa32c015163da80",
+    "parent_id": "5b0f2a1c610f17ba8b08",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "2.4",
+    "text": "Document: Leave Policy_updated.pdf\nSection: General Leave Provisions > Leave Balance and Accrual\n\nEmployees can view their current leave balances, accrual history, and future projections at any time\nthrough the HRIS employee self-service portal. Leave is accrued on a monthly or bi-weekly basis,\ndepending on the payroll cycle, and credited to the employee's account.",
+    "token_count": 75,
+    "pages": [
+      5
+    ],
+    "sources": [
+      {
+        "page": 5,
+        "bbox": [
+          72.02400207519531,
+          252.61996459960938,
+          517.6756591796875,
+          292.6099853515625
+        ],
+        "element_index": 116
+      }
+    ]
+  },
+  {
+    "child_id": "e5e6530f6ea79289ee74",
+    "parent_id": "b022baadffd091681a84",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "2.5",
+    "text": "Document: Leave Policy_updated.pdf\nSection: General Leave Provisions > Leave Carry-Forward\n\nEmployees are encouraged to utilize their full leave entitlement within the leave year. However, we\nunderstand this is not always possible.\n\n•\nPaid Time Off (PTO): A maximum of 5 days of unused PTO can be carried forward to the\nnext leave year.\n\n•\nSick Leave: Unused sick leave may be carried forward up to a maximum accumulation cap of\n45 days to support employees during prolonged illness.\n\n•\nCarried-forward leave must be utilized within the first quarter (by March 31st) of the\nsubsequent year, after which it will lapse.",
+    "token_count": 138,
+    "pages": [
+      5
+    ],
+    "sources": [
+      {
+        "page": 5,
+        "bbox": [
+          72.02400207519531,
+          326.5699768066406,
+          514.739013671875,
+          352.1300048828125
+        ],
+        "element_index": 118
+      },
+      {
+        "page": 5,
+        "bbox": [
+          90.02100372314453,
+          361.8002014160156,
+          501.18115234375,
+          389.0899963378906
+        ],
+        "element_index": 119
+      },
+      {
+        "page": 5,
+        "bbox": [
+          90.02100372314453,
+          398.87017822265625,
+          521.3485107421875,
+          426.03997802734375
+        ],
+        "element_index": 120
+      },
+      {
+        "page": 5,
+        "bbox": [
+          90.02100372314453,
+          435.8501892089844,
+          486.58868408203125,
+          463.0199890136719
+        ],
+        "element_index": 121
+      }
+    ]
+  },
+  {
+    "child_id": "8d84a5b6bd6ae4b67b47",
+    "parent_id": "a21085d647a6020f2ac8",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "2.6",
+    "text": "Document: Leave Policy_updated.pdf\nSection: General Leave Provisions > Leave Encashment\n\nThe company's policy is to encourage employees to take time off to rest. Therefore, encashment of\nleave is generally not permitted during the course of employment. Upon separation from the\ncompany, an employee's accrued and unused PTO will be paid out in their final settlement, subject to\nlocal laws.",
+    "token_count": 82,
+    "pages": [
+      5
+    ],
+    "sources": [
+      {
+        "page": 5,
+        "bbox": [
+          72.02400207519531,
+          496.989990234375,
+          525.1187744140625,
+          551.5899658203125
+        ],
+        "element_index": 123
+      }
+    ]
+  },
+  {
+    "child_id": "5b7f6a3adf5beb5ee182",
+    "parent_id": "88155ec3d70e468c9139",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "2.7",
+    "text": "Document: Leave Policy_updated.pdf\nSection: General Leave Provisions > Leave During Probation Period\n\n•\nEmployees on probation accrue leave as per the standard policy.\n\n•\nHowever, taking PTO during the probation period is generally discouraged and subject to\nmanager discretion and critical business needs.\n\n•\nSick leave and other statutory leaves can be availed as per the policy.",
+    "token_count": 77,
+    "pages": [
+      5
+    ],
+    "sources": [
+      {
+        "page": 5,
+        "bbox": [
+          90.02400207519531,
+          583.7001342773438,
+          397.0050354003906,
+          596.469970703125
+        ],
+        "element_index": 125
+      },
+      {
+        "page": 5,
+        "bbox": [
+          90.02400207519531,
+          606.2601928710938,
+          504.4222412109375,
+          633.5799560546875
+        ],
+        "element_index": 126
+      },
+      {
+        "page": 5,
+        "bbox": [
+          90.02400207519531,
+          643.2501831054688,
+          417.0450134277344,
+          656.02001953125
+        ],
+        "element_index": 127
+      }
+    ]
+  },
+  {
+    "child_id": "7eaadf7e0fcedc528977",
+    "parent_id": "ffa4efd214757937e904",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "2.8",
+    "text": "Document: Leave Policy_updated.pdf\nSection: General Leave Provisions > Leave During Notice Period\n\nAn employee serving their notice period is generally not permitted to take any leave, except in the\ncase of a verified medical emergency. The manager, in consultation with HR, may approve pre-\nplanned leave on a case-by-case basis. The company reserves the right to extend the notice period\nfor any leave taken.",
+    "token_count": 83,
+    "pages": [
+      5
+    ],
+    "sources": [
+      {
+        "page": 5,
+        "bbox": [
+          72.02400207519531,
+          689.97998046875,
+          512.6181640625,
+          744.4599609375
+        ],
+        "element_index": 129
+      }
+    ]
+  },
+  {
+    "child_id": "dcdd69a01313d3f196e3",
+    "parent_id": "e6d1e056aeb11ac5264b",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "2.9",
+    "text": "Document: Leave Policy_updated.pdf\nSection: General Leave Provisions > Unauthorized Absence (Abandonment of Employment)\n\nAn absence of three (3) or more consecutive workdays without any notification to the manager or HR\nwill be considered an unauthorized absence. This may be treated as job abandonment and can lead\nto disciplinary action, up to and including termination of employment.",
+    "token_count": 75,
+    "pages": [
+      6
+    ],
+    "sources": [
+      {
+        "page": 6,
+        "bbox": [
+          72.02400207519531,
+          74.16000366210938,
+          525.2268676757812,
+          114.26000213623047
+        ],
+        "element_index": 131
+      }
+    ]
+  },
+  {
+    "child_id": "10529f3dcb5793127773",
+    "parent_id": "746a6d213796f50396b3",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "2.10",
+    "text": "Document: Leave Policy_updated.pdf\nSection: General Leave Provisions > Contact During Leave\n\nEmployees on leave are expected to be completely disengaged from work. However, for business\ncontinuity, employees should set up an out-of-office auto-reply on their email and voicemail,\nproviding contact details for an alternate colleague. Managers should only contact an employee on\nleave in the case of a genuine business emergency that cannot be resolved by anyone else.",
+    "token_count": 92,
+    "pages": [
+      6
+    ],
+    "sources": [
+      {
+        "page": 6,
+        "bbox": [
+          72.02400207519531,
+          148.10000610351562,
+          514.421142578125,
+          202.6999969482422
+        ],
+        "element_index": 133
+      }
+    ]
+  },
+  {
+    "child_id": "a4c2aff4db912bca2508",
+    "parent_id": "2a7211f6a41dff6f3dbf",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "3.1",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Paid Time Off (PTO) / Annual Leave > Purpose\n\nPaid Time Off (PTO) is provided for employees to take time away from work for rest, recreation,\nvacation, or to attend to personal matters.",
+    "token_count": 54,
+    "pages": [
+      6
+    ],
+    "sources": [
+      {
+        "page": 6,
+        "bbox": [
+          72.02400207519531,
+          259.1299743652344,
+          498.2231750488281,
+          284.69000244140625
+        ],
+        "element_index": 136
+      }
+    ]
+  },
+  {
+    "child_id": "1f81e50e8c49090116fd",
+    "parent_id": "189e1131e49e150f3e6d",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "3.2",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Paid Time Off (PTO) / Annual Leave > Eligibility and Entitlement\n\nAll permanent employees are eligible for PTO. The annual entitlement is based on employment\ntenure:\n\n| Years of Service | Annual PTO Entti lement (Days) |\n| --- | --- |\n| 0 - 2 years | 18 |\n| 2 - 5 years | 22 |\n| 5+ years | 25 |\n\nEntitlement for part-time employees is prorated based on their\ncontracted hours.",
+    "token_count": 116,
+    "pages": [
+      6
+    ],
+    "sources": [
+      {
+        "page": 6,
+        "bbox": [
+          72.02400207519531,
+          318.5299987792969,
+          497.64892578125,
+          344.0899963378906
+        ],
+        "element_index": 138
+      },
+      {
+        "page": 6,
+        "bbox": [
+          74.30400085449219,
+          357.7699890136719,
+          504.9756774902344,
+          458.9921569824219
+        ],
+        "element_index": 139
+      },
+      {
+        "page": 6,
+        "bbox": [
+          74.30400085449219,
+          474.30999755859375,
+          395.20501708984375,
+          499.8699951171875
+        ],
+        "element_index": 140
+      }
+    ]
+  },
+  {
+    "child_id": "ec8bc5923cc73a5c05a8",
+    "parent_id": "1366a1735d24cf9330ff",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "3.3",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Paid Time Off (PTO) / Annual Leave > Accrual Schedule\n\nPTO is accrued on a monthly basis. For an employee with 18 days of annual entitlement, they will\naccrue 1.5 days of PTO for each full month of service.",
+    "token_count": 66,
+    "pages": [
+      6
+    ],
+    "sources": [
+      {
+        "page": 6,
+        "bbox": [
+          72.02400207519531,
+          535.989990234375,
+          506.94476318359375,
+          561.5499877929688
+        ],
+        "element_index": 142
+      }
+    ]
+  },
+  {
+    "child_id": "7fcd43138bd00baaf9b1",
+    "parent_id": "800e834963414b65c832",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "3.4",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Paid Time Off (PTO) / Annual Leave > Planning and Scheduling PTO\n\n•\nEmployees should request PTO at least two (2) weeks in advance for short leave (less than 5\ndays) and at least four (4) weeks in advance for long leave (5 days or more).\n\n•\nApproval is subject to business requirements, team schedules, and ensuring adequate\ncoverage.\n\n•\nDuring peak business periods or project deadlines, the company may implement blackout\nperiods where PTO requests may be restricted.",
+    "token_count": 117,
+    "pages": [
+      6
+    ],
+    "sources": [
+      {
+        "page": 6,
+        "bbox": [
+          90.02400207519531,
+          593.7801513671875,
+          518.8403930664062,
+          621.0999755859375
+        ],
+        "element_index": 144
+      },
+      {
+        "page": 6,
+        "bbox": [
+          90.02400207519531,
+          630.7701416015625,
+          492.7528076171875,
+          658.0599975585938
+        ],
+        "element_index": 145
+      },
+      {
+        "page": 6,
+        "bbox": [
+          90.02400207519531,
+          667.7301635742188,
+          509.21343994140625,
+          695.02001953125
+        ],
+        "element_index": 146
+      }
+    ]
+  },
+  {
+    "child_id": "96dc99ca52039b2e63c8",
+    "parent_id": "21a0b170a3f339df3df9",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "3.5",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Paid Time Off (PTO) / Annual Leave > Restrictions\n\n•\nPTO must be taken in minimum increments of a half-day (4 hours).\n\n•\nAn employee cannot have a negative PTO balance. Leave taken must not exceed the accrued\nbalance at the time of leave.",
+    "token_count": 67,
+    "pages": [
+      6,
+      7
+    ],
+    "sources": [
+      {
+        "page": 6,
+        "bbox": [
+          90.02400207519531,
+          727.2501831054688,
+          406.2450256347656,
+          740.02001953125
+        ],
+        "element_index": 148
+      },
+      {
+        "page": 7,
+        "bbox": [
+          90.02400207519531,
+          72.43020629882812,
+          521.7769165039062,
+          99.73998260498047
+        ],
+        "element_index": 149
+      }
+    ]
+  },
+  {
+    "child_id": "e4918750d2af794e65e1",
+    "parent_id": "ee0f2d91bce0d964f88a",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "3.6",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Paid Time Off (PTO) / Annual Leave > Case Example\n\n•\nScenario: Sarah, an employee with 3 years of service, wants to take a 10-day vacation to\ntravel.\n\n•\nAction: Six weeks before her planned trip, Sarah checks her PTO balance in the HRIS, which\nshows she has 12 accrued days. She submits a leave request for 10 working days. Her\nmanager reviews the team's project schedule, sees that her absence will not cause a\ndisruption, and approves the request. Sarah sets up her out-of-office notification before she\nleaves.",
+    "token_count": 134,
+    "pages": [
+      7
+    ],
+    "sources": [
+      {
+        "page": 7,
+        "bbox": [
+          90.02400207519531,
+          131.97018432617188,
+          502.84027099609375,
+          159.13999938964844
+        ],
+        "element_index": 151
+      },
+      {
+        "page": 7,
+        "bbox": [
+          90.02400207519531,
+          168.93020629882812,
+          518.8734741210938,
+          239.6599578857422
+        ],
+        "element_index": 152
+      }
+    ]
+  },
+  {
+    "child_id": "6dadeb33db69e9db1fbd",
+    "parent_id": "77264b9549af54c03a7a",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "4.1",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Sick Leave > Purpose\n\nSick leave is provided to allow employees to recover from their own illness or injury, or to attend\nnecessary medical appointments.",
+    "token_count": 39,
+    "pages": [
+      7
+    ],
+    "sources": [
+      {
+        "page": 7,
+        "bbox": [
+          72.0199966430664,
+          296.0859680175781,
+          503.76116943359375,
+          321.64300537109375
+        ],
+        "element_index": 155
+      }
+    ]
+  },
+  {
+    "child_id": "ed19a85bc5936e5c4f41",
+    "parent_id": "35d405b3e2d50a37338d",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "4.2",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Sick Leave > Entitlement\n\nAll full-time employees are entitled to 12 days of paid sick leave per leave year. This is not accrued\nand is available in full from the start of the leave year (or on a prorated basis upon joining).",
+    "token_count": 61,
+    "pages": [
+      7
+    ],
+    "sources": [
+      {
+        "page": 7,
+        "bbox": [
+          72.0199966430664,
+          355.59698486328125,
+          510.4006652832031,
+          381.03399658203125
+        ],
+        "element_index": 157
+      }
+    ]
+  },
+  {
+    "child_id": "12b5550721bd69708047",
+    "parent_id": "6e3bb80b07abb46a6039",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "4.3",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Sick Leave > Notification Procedure\n\n•\nIf an employee is unable to work due to illness, they must notify their manager via phone\ncall, text, or email as early as possible, preferably before their scheduled start time.\n\n•\nA formal leave request must be submitted in the HRIS on the same day or upon their return\nto work.",
+    "token_count": 79,
+    "pages": [
+      7
+    ],
+    "sources": [
+      {
+        "page": 7,
+        "bbox": [
+          90.02400207519531,
+          413.2801818847656,
+          507.8114318847656,
+          440.57000732421875
+        ],
+        "element_index": 159
+      },
+      {
+        "page": 7,
+        "bbox": [
+          90.02400207519531,
+          450.26019287109375,
+          517.3057250976562,
+          477.54998779296875
+        ],
+        "element_index": 160
+      }
+    ]
+  },
+  {
+    "child_id": "ea6ea46fd15a5811c071",
+    "parent_id": "421928c31d7e9364c6d4",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "4.4",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Sick Leave > Medical Certification Requirements\n\n•\nFor an absence of three (3) or more consecutive days, an employee must provide a medical\ncertificate from a registered medical practitioner.\n\n•\nThe certificate should state the employee was unfit for duty and specify the dates of\nabsence. It should not contain confidential medical details.\n\n•\nThe company reserves the right to request a medical certificate for shorter absences if there\nis a pattern of frequent, short-term sickness.",
+    "token_count": 103,
+    "pages": [
+      7
+    ],
+    "sources": [
+      {
+        "page": 7,
+        "bbox": [
+          90.02400207519531,
+          509.7801818847656,
+          516.1356201171875,
+          537.0700073242188
+        ],
+        "element_index": 162
+      },
+      {
+        "page": 7,
+        "bbox": [
+          90.02400207519531,
+          546.7401733398438,
+          485.12408447265625,
+          574.030029296875
+        ],
+        "element_index": 163
+      },
+      {
+        "page": 7,
+        "bbox": [
+          90.02400207519531,
+          583.7001342773438,
+          520.5184326171875,
+          610.989990234375
+        ],
+        "element_index": 164
+      }
+    ]
+  },
+  {
+    "child_id": "df8f58480a838595d435",
+    "parent_id": "3a8f73de2d68595a2cd9",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "4.5",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Sick Leave > Long-Term Sickness\n\nIf an employee requires an extended period of absence due to a serious illness or injury, they should\ncontact HR to discuss options, which may include extended sick leave, disability benefits, or an\nunpaid leave of absence.",
+    "token_count": 63,
+    "pages": [
+      7
+    ],
+    "sources": [
+      {
+        "page": 7,
+        "bbox": [
+          72.0199966430664,
+          644.9779663085938,
+          520.7739868164062,
+          685.052978515625
+        ],
+        "element_index": 166
+      }
+    ]
+  },
+  {
+    "child_id": "31bd11a48b900920946a",
+    "parent_id": "b475f0df8abf1909fabe",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "4.6",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Sick Leave > Return to Work\n\nFor absences exceeding 10 working days, a fitness-to-work certificate may be required before the\nemployee can resume their duties. This is to ensure the employee's well-being and a safe return to\nthe workplace.",
+    "token_count": 60,
+    "pages": [
+      7
+    ],
+    "sources": [
+      {
+        "page": 7,
+        "bbox": [
+          72.0199966430664,
+          718.887939453125,
+          520.8401489257812,
+          758.9639892578125
+        ],
+        "element_index": 168
+      }
+    ]
+  },
+  {
+    "child_id": "b67f1e64a25e141f81b7",
+    "parent_id": "6a62f358f2e456fdffed",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "4.7",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Sick Leave > Case Example\n\n•\nScenario: John wakes up with a high fever and is unable to work.\n\n•\nAction: At 8:00 AM, John calls his manager to inform her he is unwell and will not be coming\nin. His illness lasts for four days. Upon his return on the fifth day, he submits a sick leave\nrequest in the HRIS for the four days of absence and uploads a scanned copy of his doctor's\ncertificate as required.\n\n(This continues for all sections, building out the detailed content to reach the desired length and\ncomprehensiveness)",
+    "token_count": 131,
+    "pages": [
+      8
+    ],
+    "sources": [
+      {
+        "page": 8,
+        "bbox": [
+          90.02400207519531,
+          94.89016723632812,
+          398.32501220703125,
+          107.65996551513672
+        ],
+        "element_index": 170
+      },
+      {
+        "page": 8,
+        "bbox": [
+          90.02400207519531,
+          117.45016479492188,
+          521.400634765625,
+          173.6599578857422
+        ],
+        "element_index": 171
+      },
+      {
+        "page": 8,
+        "bbox": [
+          72.02400207519531,
+          207.61996459960938,
+          499.2608642578125,
+          233.1799774169922
+        ],
+        "element_index": 172
+      }
+    ]
+  },
+  {
+    "child_id": "027be50eab451226f94d",
+    "parent_id": "3e44b6a967362a62afc0",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "15.0",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Frequently Asked Questions (FAQs) > Frequently Asked Questions (FAQs)\n\nQ1: How do I apply for leave? A: All leave must be applied for through the company's HRIS portal. Navigate to the \"Time Off\" or\n\"Leave Request\" section, select the type and dates of leave, and submit it for your manager's\napproval.",
+    "token_count": 83,
+    "pages": [
+      8
+    ],
+    "sources": [
+      {
+        "page": 8,
+        "bbox": [
+          72.02400207519531,
+          267.1700134277344,
+          506.07257080078125,
+          321.64996337890625
+        ],
+        "element_index": 174
+      }
+    ]
+  },
+  {
+    "child_id": "ee813a752f27c93185c6",
+    "parent_id": "3e44b6a967362a62afc0",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "15.0",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Frequently Asked Questions (FAQs) > Frequently Asked Questions (FAQs)\n\nQ2: Can my manager deny my PTO request? A: Yes. While we encourage all employees to take their PTO, approval is subject to business needs. Your manager may deny a request if it conflicts with critical deadlines, a major project, or if too many\nteam members have requested the same time off. Your manager must provide a reason for the\ndenial and should work with you to find an alternative time.",
+    "token_count": 111,
+    "pages": [
+      8
+    ],
+    "sources": [
+      {
+        "page": 8,
+        "bbox": [
+          72.02400207519531,
+          333.04998779296875,
+          524.1450805664062,
+          402.04998779296875
+        ],
+        "element_index": 175
+      }
+    ]
+  },
+  {
+    "child_id": "a7c303cadd65f6d614a1",
+    "parent_id": "3e44b6a967362a62afc0",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "15.0",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Frequently Asked Questions (FAQs) > Frequently Asked Questions (FAQs)\n\nQ3: What happens if I fall sick while on PTO? A: If you become ill for three or more consecutive days during your PTO and can provide a valid\nmedical certificate, those days can be reclassified as Sick Leave. You must notify your manager and\nHR as soon as possible and update your leave request in the HRIS upon your return. The\ncorresponding PTO days will be credited back to your balance.",
+    "token_count": 114,
+    "pages": [
+      8
+    ],
+    "sources": [
+      {
+        "page": 8,
+        "bbox": [
+          72.02400207519531,
+          413.5699768066406,
+          512.188720703125,
+          482.5899963378906
+        ],
+        "element_index": 176
+      }
+    ]
+  },
+  {
+    "child_id": "50932be888ab89f09185",
+    "parent_id": "3e44b6a967362a62afc0",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "15.0",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Frequently Asked Questions (FAQs) > Frequently Asked Questions (FAQs)\n\nQ4: Do I get paid for public holidays? A: Yes, all designated public holidays are paid days off for all permanent employees.",
+    "token_count": 52,
+    "pages": [
+      8
+    ],
+    "sources": [
+      {
+        "page": 8,
+        "bbox": [
+          72.02400207519531,
+          493.989990234375,
+          446.47503662109375,
+          519.5499877929688
+        ],
+        "element_index": 177
+      }
+    ]
+  },
+  {
+    "child_id": "446fd1a5ec093f9e86c0",
+    "parent_id": "3e44b6a967362a62afc0",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "15.0",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Frequently Asked Questions (FAQs) > Frequently Asked Questions (FAQs)\n\nQ5: What is the difference between Compassionate Leave and Bereavement Leave? A: Bereavement Leave is specifically for time off following the death of a family member. Compassionate Leave is for situations where you need to provide care and support to a family\nmember suffering from a serious illness or injury.",
+    "token_count": 87,
+    "pages": [
+      8
+    ],
+    "sources": [
+      {
+        "page": 8,
+        "bbox": [
+          72.02400207519531,
+          530.949951171875,
+          491.98541259765625,
+          585.5499877929688
+        ],
+        "element_index": 178
+      }
+    ]
+  },
+  {
+    "child_id": "a0ff6a35c41111479645",
+    "parent_id": "3e44b6a967362a62afc0",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "15.0",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Frequently Asked Questions (FAQs) > Frequently Asked Questions (FAQs)\n\nQ6: Can I combine different types of leave? A: Yes, it is often possible to combine leave types. For example, you might combine PTO with a public\nholiday to extend your vacation. All such requests must be clearly indicated in the HRIS and are\nsubject to standard approval procedures.",
+    "token_count": 86,
+    "pages": [
+      8
+    ],
+    "sources": [
+      {
+        "page": 8,
+        "bbox": [
+          72.02400207519531,
+          596.949951171875,
+          523.4384155273438,
+          651.4599609375
+        ],
+        "element_index": 179
+      }
+    ]
+  },
+  {
+    "child_id": "910735ef05c754c060a4",
+    "parent_id": "41f8cd6c12152d8792cf",
+    "document": "Leave Policy_updated.pdf",
+    "section_number": "16.0",
+    "text": "Document: Leave Policy_updated.pdf\nSection: Revision History > Revision History\n\nVersion Date of Revision Summary of Changes\nApproved By\n\n1.0\nJan 1, 2024\nInitial release of the comprehensive 2024 Leave Policy. Board of Directors",
+    "token_count": 52,
+    "pages": [
+      8
+    ],
+    "sources": [
+      {
+        "page": 8,
+        "bbox": [
+          74.30400085449219,
+          687.699951171875,
+          495.5550231933594,
+          698.739990234375
+        ],
+        "element_index": 181
+      },
+      {
+        "page": 8,
+        "bbox": [
+          74.30400085449219,
+          713.1399536132812,
+          518.2350463867188,
+          724.1799926757812
+        ],
+        "element_index": 182
+      }
+    ]
+  }
+]

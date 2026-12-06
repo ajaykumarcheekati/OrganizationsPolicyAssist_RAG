@@ -7,9 +7,9 @@ import chromadb
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 CHROMA_PATH = PROJECT_ROOT / "data" / "chroma_db"
 DB_PATH = str(CHROMA_PATH)
-COLLECTION = "leave_policy_v2"
+COLLECTION = "leave_policy_v3"
 PARENTS_PATH = Path(
-    PROJECT_ROOT /"data/parsed/leave_policy_chunks.json"
+    PROJECT_ROOT /"data/parsed/leave_policy_chunks_updated.json"
 )
 
 

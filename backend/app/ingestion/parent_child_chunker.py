@@ -2,7 +2,7 @@ import json
 import hashlib
 from pathlib import Path
 
-INPUT = Path("data/parsed/leave_policy_chunks.json")
+INPUT = Path("data/parsed/leave_policy_chunks_updated.json")
 OUTPUT = Path("data/parsed/leave_policy_parent_child.json")
 
 MAX_CHILD_CHARS = 600
