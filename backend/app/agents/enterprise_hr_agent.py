@@ -267,7 +267,7 @@ async def ask_enterprise_agent(
                 return "clarification"
 
             return "eligibility"
-
+        
         return "agent"
 
 
@@ -412,6 +412,8 @@ async def ask_enterprise_agent(
 
         async def agent_node(state: MessagesState):
 
+            print("[WORKFLOW] Agent processing")
+
             with tracer.start_as_current_span(
                 "agent.llm"
             ):
@@ -420,6 +422,9 @@ async def ask_enterprise_agent(
                     state["messages"]
                 )
 
+                print("[WORKFLOW] Agent response generated")
+                print("[AGENT RESPONSE]", response.content)
+                
                 return {
                     "messages": [response]
                 }

@@ -5,13 +5,11 @@ from mcp.server.fastmcp import FastMCP
 from app.retrieval.retrieve_policy import retrieve
 from app.tools.leave_eligibility import check_leave_eligibility
 from app.observability.tracing import setup_tracing
-setup_tracing("hr-policy-mcp-server")
 
 from opentelemetry import trace
 from opentelemetry.instrumentation.asgi import (
     OpenTelemetryMiddleware,
 )
-
 
 from mcp.server.auth.settings import AuthSettings
 from mcp.server.auth.middleware.auth_context import get_access_token
@@ -39,6 +37,7 @@ from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 from app.security.identity import verify_identity_token
 
+setup_tracing("hr-policy-mcp-server")
 tracer = trace.get_tracer("hr-policy-mcp-server")
 
 mcp = FastMCP(
@@ -62,11 +61,24 @@ mcp = FastMCP(
 )
 
 
-def authorize_employee_access(
-    authenticated_employee_id: str,
-    requested_employee_id: str
-) -> bool:
-    return authenticated_employee_id == requested_employee_id
+class MCPAuthenticationBackend(AuthenticationBackend):
+    async def authenticate(self, conn):
+        authorization = conn.headers.get("authorization", "")
+
+        if not authorization.startswith("Bearer "):
+            raise AuthenticationError("Missing Bearer token")
+
+        token = authorization.removeprefix("Bearer ").strip()
+
+        try:
+            employee_id = verify_identity_token(token)
+        except jwt.InvalidTokenError:
+            raise AuthenticationError("Invalid or expired token")
+
+        return (
+            AuthCredentials(["authenticated"]),
+            SimpleUser(employee_id),
+        )
 
 
 class JWTAuthMiddleware:
@@ -112,6 +124,11 @@ class JWTAuthMiddleware:
         await self.app(scope, receive, send)
 
 
+def authorize_employee_access(
+    authenticated_employee_id: str,
+    requested_employee_id: str
+) -> bool:
+    return authenticated_employee_id == requested_employee_id
 
 @mcp.tool()
 def search_hr_policy(question: str) -> list[dict]:
@@ -185,24 +202,6 @@ def check_employee_leave_eligibility(
         )
 
 
-class MCPAuthenticationBackend(AuthenticationBackend):
-    async def authenticate(self, conn):
-        authorization = conn.headers.get("authorization", "")
-
-        if not authorization.startswith("Bearer "):
-            raise AuthenticationError("Missing Bearer token")
-
-        token = authorization.removeprefix("Bearer ").strip()
-
-        try:
-            employee_id = verify_identity_token(token)
-        except jwt.InvalidTokenError:
-            raise AuthenticationError("Invalid or expired token")
-
-        return (
-            AuthCredentials(["authenticated"]),
-            SimpleUser(employee_id),
-        )
 
 
 if __name__ == "__main__":

@@ -14,15 +14,16 @@ from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 
 from app.tools.integrated_hr_assistant import ask_assistant
 from app.tools.integrated_hr_assistant_mcp import ask_assistant_mcp
-
+from prometheus_fastapi_instrumentator import Instrumentator
 
 from fastapi import FastAPI, Depends, HTTPException
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-import jwt
+from fastapi.security import HTTPBearer
+from app.observability.json_logging import configure_json_logging
 
 from app.security.user_auth import (
     authenticate_user,
     create_user_token,
+
     verify_user_token,
 )
 
@@ -38,7 +39,18 @@ from app.security.dependencies import get_current_user
 
 from app.api.pto_routes import router as pto_router
 
+import time
+import uuid
+import logging
+
+from fastapi import Request
+
+logger = logging.getLogger("hr_api")
+
+
+
 app = FastAPI(title="Enterprise HR AI Assistant")
+configure_json_logging()
 tracer_provider = setup_tracing("hr-policy-fastapi")
 HTTPXClientInstrumentor().instrument()
 
@@ -47,6 +59,15 @@ FastAPIInstrumentor.instrument_app(
     tracer_provider=tracer_provider
 )
 
+Instrumentator(
+    should_group_status_codes=True,
+    should_ignore_untemplated=True,
+    excluded_handlers=["/metrics", "/health"],
+).instrument(app).expose(
+    app,
+    endpoint="/metrics",
+    include_in_schema=False,
+)
 
 
 class ChatRequest(BaseModel):
@@ -57,6 +78,32 @@ class ChatResponse(BaseModel):
     answer: str
 
 
+@app.middleware("http")
+async def log_requests(request: Request, call_next):
+    request_id = str(uuid.uuid4())
+    start = time.perf_counter()
+
+    try:
+        response = await call_next(request)
+    except Exception:
+        logger.exception("HTTP request failed")
+        raise
+
+    if request.url.path not in {"/metrics", "/health"}:
+        logger.info(
+            "HTTP request completed",
+            extra={
+                "request_id": request_id,
+                "method": request.method,
+                "path": request.url.path,
+                "status_code": response.status_code,
+                "duration_ms": round(
+                    (time.perf_counter() - start) * 1000, 2
+                ),
+            },
+        )
+
+    return response
 
 # Add immediately after app = FastAPI(...)
 app.add_middleware(
@@ -193,5 +240,3 @@ async def chat_with_agent(
 @app.get("/health")
 def health():
     return {"status": "UP"}
-
-
