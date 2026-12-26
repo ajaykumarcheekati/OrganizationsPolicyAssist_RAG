@@ -71,10 +71,12 @@ Instrumentator(
 
 class ChatRequest(BaseModel):
     question: str
+    conversation_id: uuid.UUID
 
 
 class ChatResponse(BaseModel):
     answer: str
+    conversation_id: uuid.UUID
 
 
 @app.middleware("http")
@@ -207,11 +209,13 @@ async def chat_with_agent(
             question=request.question,
             authenticated_employee_id=(
                 current_user["employee_id"]
-            )
+            ),
+            conversation_id=str(request.conversation_id),
         )
 
         return ChatResponse(
-            answer=answer or ""
+            answer=answer or "",
+            conversation_id=request.conversation_id,
         )
 
     except Exception:

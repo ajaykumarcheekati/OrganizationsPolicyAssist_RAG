@@ -4,10 +4,24 @@ import { hrApi } from "../api/hrApi";
 
 export default function ChatAssistant() {
   const { session, handleApiError } = useAuth();
+  const conversationStorageKey = `hr-chat:${session.employeeId}`;
 
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [conversationId, setConversationId] = useState(
+    () => {
+      const savedConversationId = localStorage.getItem(
+        conversationStorageKey,
+      );
+
+      if (savedConversationId) return savedConversationId;
+
+      const newConversationId = crypto.randomUUID();
+      localStorage.setItem(conversationStorageKey, newConversationId);
+      return newConversationId;
+    },
+  );
 
   async function sendMessage(e) {
     e.preventDefault();
@@ -22,7 +36,11 @@ export default function ChatAssistant() {
     setLoading(true);
 
     try {
-      const data = await hrApi.chat(text, session.token);
+      const data = await hrApi.chat(
+        text,
+        conversationId,
+        session.token,
+      );
 
       setMessages((prev) => [
         ...prev,
@@ -46,8 +64,27 @@ export default function ChatAssistant() {
     }
   }
 
+  function startNewConversation() {
+    if (loading) return;
+
+    const newConversationId = crypto.randomUUID();
+    localStorage.setItem(conversationStorageKey, newConversationId);
+    setConversationId(newConversationId);
+    setMessages([]);
+  }
+
   return (
     <>
+      <div className="chat-actions">
+        <button
+          type="button"
+          onClick={startNewConversation}
+          disabled={loading}
+        >
+          New conversation
+        </button>
+      </div>
+
       <div className="chat-messages">
         {messages.length === 0 && (
           <div className="welcome">

@@ -1,6 +1,7 @@
 import json
 import logging
 import sys
+import traceback
 from datetime import datetime, timezone
 
 from opentelemetry import trace
@@ -39,6 +40,12 @@ class JsonFormatter(logging.Formatter):
             payload["exception_type"] = (
                 record.exc_info[0].__name__
             )
+            payload["exception"] = "".join(
+                traceback.format_exception_only(
+                    record.exc_info[0],
+                    record.exc_info[1],
+                )
+            ).strip()
 
         for key in (
             "request_id",

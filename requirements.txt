@@ -3,6 +3,7 @@ fastapi
 google-genai
 httpx
 langgraph
+langgraph-checkpoint-sqlite
 mcp
 openai>=1.0.0
 opentelemetry-api

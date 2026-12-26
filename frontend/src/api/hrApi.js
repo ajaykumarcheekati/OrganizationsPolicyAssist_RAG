@@ -45,11 +45,14 @@ export const hrApi = {
     });
   },
 
-  chat(question, token) {
+  chat(question, conversationId, token) {
     return request("/chat/agent", {
       method: "POST",
       token,
-      body: { question },
+      body: {
+        question,
+        conversation_id: conversationId,
+      },
     });
   },
 
