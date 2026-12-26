@@ -12,7 +12,6 @@ from app.observability.tracing import setup_tracing
 from pydantic import BaseModel
 from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 
-from app.tools.integrated_hr_assistant import ask_assistant
 from app.tools.integrated_hr_assistant_mcp import ask_assistant_mcp
 from prometheus_fastapi_instrumentator import Instrumentator
 
@@ -192,14 +191,6 @@ async def chat_with_mcp(
             status_code=500,
             detail="Unable to process the MCP chat request.",
         )
-
-
-@app.post("/chat", response_model=ChatResponse)
-def chat(
-    request: ChatRequest,
-    current_user: dict = Depends(get_current_user),):
-    answer = ask_assistant(request.question)
-    return ChatResponse(answer=answer)
 
 @app.post(
     "/chat/agent",

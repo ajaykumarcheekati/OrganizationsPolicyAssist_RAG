@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 logger = logging.getLogger("hr_ai_assistant")
 logger.setLevel(logging.INFO)
+logging.exception("Enterprise agent request failed")
 
 if not logger.handlers:
     handler = logging.StreamHandler(sys.stdout)

@@ -102,7 +102,7 @@ async def ask_assistant_mcp(question: str, authenticated_employee_id: str):
         "hr_assistant.process"
     ) as span:
         span.set_attribute("assistant.transport", "mcp-http")
-        span.set_attribute("assistant.model", "gpt-4o-mini")
+        span.set_attribute("assistant.model", "gpt-4o")
 
         return await ask_assistant_mcp_impl(question, authenticated_employee_id)
 
@@ -178,11 +178,17 @@ async def ask_assistant_mcp_impl(question: str, authenticated_employee_id: str):
                         "openai.chat_completion"
                     ) as span:
 
-                        span.set_attribute("llm.model", "gpt-4o-mini")
+                        span.set_attribute("llm.model", "gpt-4o")
                         span.set_attribute("llm.step", step + 1)
 
+
+                        # print the messages being sent to the LLM for debugging
+                        print("\n--- LLM INPUT MESSAGES ---")
+                        for msg in messages:
+                             print(f"{msg['role']}: {msg['content']}") 
+
                         response = await client.chat.completions.create(
-                            model="gpt-4o-mini",
+                            model="gpt-4o",
                             messages=messages,
                             tools=openai_tools,
                             tool_choice="auto"
@@ -215,7 +221,7 @@ async def ask_assistant_mcp_impl(question: str, authenticated_employee_id: str):
                         request_id,
                         # add counter here to differentiate multiple LLM calls in a single request
                         "llm_completed step_{}".format(step + 1),
-                        model="gpt-4o-mini",
+                        model="gpt-4o",
                         latency_ms=round(llm_latency * 1000, 2),
                         cost_status = "cost_estimated",
                         cumulative_estimated_usd=estimated_cost,
