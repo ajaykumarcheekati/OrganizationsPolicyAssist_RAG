@@ -95,6 +95,20 @@ class TestPTOWorkflow(unittest.IsolatedAsyncioTestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
 
+    async def test_policy_search_result_accepts_mcp_list_and_wrapped_shapes(self):
+        evidence = [{
+            "section": "Leave planning",
+            "pages": [3],
+            "text": "Manager approval is required.",
+        }]
+
+        direct = self.module.parse_policy_search_result(json.dumps(evidence))
+        wrapped = self.module.parse_policy_search_result(
+            json.dumps({"result": evidence})
+        )
+
+        self.assertEqual(direct, wrapped)
+
     async def ask(self, question, *, intent, employee="E101", thread="same-id",
                   action="none", days=None, expression=None):
         self.classifier_answers[question] = dict(
