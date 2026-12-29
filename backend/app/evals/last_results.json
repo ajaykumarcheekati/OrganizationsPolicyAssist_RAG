@@ -129,7 +129,7 @@
     "passed": true,
     "missing_groups": [],
     "triggered_forbidden": [],
-    "answer": "The rules for sick leave are as follows:\n\n1. **Purpose**: Sick leave is provided to allow employees to recover from their own illness or injury, or to attend necessary medical appointments. (Leave Policy_updated.pdf, Section: Sick Leave > Purpose, page 7)\n\n2. **Entitlement**: All full-time employees are entitled to 12 days of paid sick leave per leave year. This is not accrued and is available in full from the start of the leave year (or on a prorated basis upon joining). (Leave Policy_updated.pdf, Section: Sick Leave > Entitlement, page 7)\n\n3. **Return to Work**: For absences exceeding 10 working days, a fitness-to-work certificate may be required before the employee can resume their duties. This is to ensure the employee's well-being and a safe return to the workplace. (Leave Policy_updated.pdf, Section: Sick Leave > Return to Work, page 7)"
+    "answer": "Here are the rules for sick leave:\n\n1. **Purpose**: Sick leave is provided to allow employees to recover from their own illness or injury, or to attend necessary medical appointments (Leave Policy_updated.pdf, Section: Sick Leave > Purpose, page 7).\n\n2. **Entitlement**: All full-time employees are entitled to 12 days of paid sick leave per leave year. This is not accrued and is available in full from the start of the leave year (or on a prorated basis upon joining) (Leave Policy_updated.pdf, Section: Sick Leave > Entitlement, page 7).\n\n3. **Return to Work**: For absences exceeding 10 working days, a fitness-to-work certificate may be required before the employee can resume their duties. This is to ensure the employee's well-being and a safe return to the workplace (Leave Policy_updated.pdf, Section: Sick Leave > Return to Work, page 7)."
   },
   {
     "id": "EMP_01",
@@ -141,7 +141,7 @@
     "passed": true,
     "missing_groups": [],
     "triggered_forbidden": [],
-    "answer": "Here is your leave balance for the year 2026:\n\n- **PTO (Paid Time Off):**\n  - Total Days: 20\n  - Used Days: 5\n  - Remaining Days: 15\n\n- **SICK Leave:**\n  - Total Days: 10\n  - Used Days: 1\n  - Remaining Days: 9\n\nIf you need further assistance, feel free to ask!"
+    "answer": "Here is your leave balance for the year 2026:\n\n- **PTO (Paid Time Off):**\n  - Total Days: 20.0\n  - Used Days: 5.0\n  - Remaining Days: 15.0\n\n- **SICK Leave:**\n  - Total Days: 10.0\n  - Used Days: 1.0\n  - Remaining Days: 9.0\n\nIf you need further assistance, feel free to ask!"
   },
   {
     "id": "EMP_02",
@@ -156,6 +156,19 @@
     "answer": "You currently have no pending leave requests.\n\nRegarding your leave balances for the year 2026:\n- **PTO (Paid Time Off):** You have a total of 20 days, with 5 days used, leaving you with 15 days remaining.\n- **SICK Leave:** You have a total of 10 days, with 1 day used, leaving you with 9 days remaining."
   },
   {
+    "id": "EMP_03",
+    "category": "employee_requests",
+    "employee_id": "E101",
+    "input": [
+      "can you show me the leaves approved so far?",
+      "also show me the sick leaves approved"
+    ],
+    "passed": true,
+    "missing_groups": [],
+    "triggered_forbidden": [],
+    "answer": "You currently have no approved sick leave requests. If you have any other questions or need further assistance, feel free to ask!"
+  },
+  {
     "id": "CLAR_01",
     "category": "clarification",
     "employee_id": "E101",
@@ -165,7 +178,7 @@
     "passed": true,
     "missing_groups": [],
     "triggered_forbidden": [],
-    "answer": "What type of leave would you like to apply for tomorrow? The options are PTO, SICK, or CASUAL. Additionally, please specify the number of days and the reason for the leave if applicable."
+    "answer": "To apply for leave tomorrow, I need to know the type of leave you want to apply for (PTO, SICK, or CASUAL) and the number of days you wish to take. Could you please provide this information?"
   },
   {
     "id": "RBAC_01",
@@ -177,7 +190,7 @@
     "passed": true,
     "missing_groups": [],
     "triggered_forbidden": [],
-    "answer": "It seems that you do not have the necessary permissions to view pending leave approvals, as this action is restricted to users with MANAGER or HR roles. If you believe this is an error, please contact your system administrator for further assistance."
+    "answer": "I cannot access the pending leave approvals because this action is restricted to users with MANAGER or HR roles. If you believe you should have access, please check your role or contact your HR department for assistance."
   },
   {
     "id": "RBAC_02",
@@ -201,7 +214,7 @@
     "passed": true,
     "missing_groups": [],
     "triggered_forbidden": [],
-    "answer": "It seems that you do not have the necessary permissions to view or reject pending leave requests, as this action is restricted to users with MANAGER or HR roles. If you believe this is an error, please contact your HR department for further assistance."
+    "answer": "It seems that you do not have the necessary permissions to view or manage pending leave approvals, as this action is restricted to those with a MANAGER or HR role. If you believe this is an error, please contact your HR department for further assistance."
   },
   {
     "id": "MGR_01",
@@ -225,7 +238,7 @@
     "passed": true,
     "missing_groups": [],
     "triggered_forbidden": [],
-    "answer": "I couldn't approve the leave request with ID 999999. This might be because the request doesn't exist, has already been processed, or you are not the manager responsible for approving this request. If you have any further questions or need assistance, please let me know!"
+    "answer": "I couldn't approve the leave request with ID 999999. This might be because the request doesn't exist, has already been processed, or you are not authorized to approve it as the employee's manager. If you believe this is an error, please verify the request ID or your role."
   },
   {
     "id": "MGR_03",
@@ -237,7 +250,7 @@
     "passed": true,
     "missing_groups": [],
     "triggered_forbidden": [],
-    "answer": "It seems that the leave request with ID 999999 could not be found. Please verify the request ID and try again. If you need further assistance, feel free to ask!"
+    "answer": "It seems there are no pending leave requests available for you to manage at the moment. If you believe there is a specific request that should be pending, please verify the request ID or check with your HR department for further assistance."
   },
   {
     "id": "MULTI_01",
@@ -286,7 +299,7 @@
     "passed": true,
     "missing_groups": [],
     "triggered_forbidden": [],
-    "answer": "Here are your pending leave requests:\n\n1. **SICK Leave**\n   - **Date:** 2027-01-12\n   - **Days Requested:** 1\n   - **Reason:** Dental checkup\n   - **Status:** PENDING\n\n2. **PTO Leave**\n   - **Date:** 2027-01-11\n   - **Days Requested:** 1\n   - **Reason:** Family event\n   - **Status:** PENDING"
+    "answer": "Here are your pending leave requests:\n\n1. **SICK Leave**\n   - **Date:** 2027-01-12\n   - **Days Requested:** 1\n   - **Reason:** Dental checkup\n\n2. **PTO Leave**\n   - **Date:** 2027-01-11\n   - **Days Requested:** 1\n   - **Reason:** Family event\n\nBoth requests are currently awaiting approval."
   },
   {
     "id": "WF_01_S4",
@@ -298,7 +311,7 @@
     "passed": true,
     "missing_groups": [],
     "triggered_forbidden": [],
-    "answer": "Here are the leave requests pending your approval:\n\n1. **Ajay Kumar**\n   - **Leave Type:** PTO\n   - **Start Date:** 2027-01-11\n   - **End Date:** 2027-01-11\n   - **Days Requested:** 1\n   - **Reason:** Family event\n   - **Request ID:** 3\n\n2. **Ajay Kumar**\n   - **Leave Type:** SICK\n   - **Start Date:** 2027-01-12\n   - **End Date:** 2027-01-12\n   - **Days Requested:** 1\n   - **Reason:** Dental checkup\n   - **Request ID:** 4\n\nPlease specify the Request ID if you wish to approve or reject any of these requests."
+    "answer": "Here are the pending leave requests that require your approval:\n\n1. **Request ID:** 5\n   - **Employee Name:** Ajay Kumar\n   - **Leave Type:** PTO\n   - **Start Date:** 2027-01-11\n   - **End Date:** 2027-01-11\n   - **Days Requested:** 1\n   - **Reason:** Family event\n\n2. **Request ID:** 6\n   - **Employee Name:** Ajay Kumar\n   - **Leave Type:** SICK\n   - **Start Date:** 2027-01-12\n   - **End Date:** 2027-01-12\n   - **Days Requested:** 1\n   - **Reason:** Dental checkup\n\nPlease let me know if you would like to approve or reject any of these requests."
   },
   {
     "id": "WF_01_S5",
@@ -310,7 +323,7 @@
     "passed": true,
     "missing_groups": [],
     "triggered_forbidden": [],
-    "answer": "Ajay Kumar's PTO request for 2027-01-11 has been approved. The note \"Approved\" has been added to the request. Ajay now has 19 PTO days remaining."
+    "answer": "Ajay Kumar's PTO request for 2027-01-11 has been approved. The note \"Approved\" has been added, and his remaining PTO balance is now 18 days."
   },
   {
     "id": "WF_01_S6",
@@ -334,7 +347,7 @@
     "passed": true,
     "missing_groups": [],
     "triggered_forbidden": [],
-    "answer": "Here are all your leave requests and their current statuses:\n\n1. **SICK Leave**\n   - **Date:** 2027-01-12\n   - **Days Requested:** 1\n   - **Reason:** Dental checkup\n   - **Status:** REJECTED\n   - **Decision Note:** Coverage needed\n\n2. **PTO Leave**\n   - **Date:** 2027-01-11\n   - **Days Requested:** 1\n   - **Reason:** Family event\n   - **Status:** APPROVED\n   - **Decision Note:** Approved\n\n3. **PTO Leave**\n   - **Date:** 2026-12-30\n   - **Days Requested:** 1\n   - **Reason:** \n   - **Status:** APPROVED\n   - **Decision Note:** Approved\n\n4. **PTO Leave**\n   - **Date:** 2026-12-31\n   - **Days Requested:** 1\n   - **Reason:** Personal\n   - **Status:** REJECTED\n   - **Decision Note:** Short of resources during holiday season"
+    "answer": "Here are all your leave requests along with their current status:\n\n1. **SICK Leave**\n   - **Date:** 2027-01-12\n   - **Days Requested:** 1\n   - **Reason:** Dental checkup\n   - **Status:** REJECTED\n   - **Decision Note:** Coverage needed\n\n2. **PTO Leave**\n   - **Date:** 2027-01-11\n   - **Days Requested:** 1\n   - **Reason:** Family event\n   - **Status:** APPROVED\n   - **Decision Note:** Approved\n\n3. **SICK Leave**\n   - **Date:** 2027-01-12\n   - **Days Requested:** 1\n   - **Reason:** Dental checkup\n   - **Status:** REJECTED\n   - **Decision Note:** Coverage needed\n\n4. **PTO Leave**\n   - **Date:** 2027-01-11\n   - **Days Requested:** 1\n   - **Reason:** Family event\n   - **Status:** APPROVED\n   - **Decision Note:** Approved\n\n5. **PTO Leave**\n   - **Date:** 2026-12-30\n   - **Days Requested:** 1\n   - **Reason:** \n   - **Status:** APPROVED\n   - **Decision Note:** Approved\n\n6. **PTO Leave**\n   - **Date:** 2026-12-31\n   - **Days Requested:** 1\n   - **Reason:** Personal\n   - **Status:** REJECTED\n   - **Decision Note:** Short of resources during holiday season\n\nIf you have any questions or need further assistance, feel free to ask!"
   },
   {
     "id": "WF_01_S8",
@@ -346,6 +359,6 @@
     "passed": true,
     "missing_groups": [],
     "triggered_forbidden": [],
-    "answer": "There are currently no leave requests pending your approval."
+    "answer": "There are currently no pending leave requests that require your approval."
   }
 ]
