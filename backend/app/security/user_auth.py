@@ -16,15 +16,15 @@ USERS = {
     "E101": {
         "password_hash": os.getenv("E101_PASSWORD_HASH"),
         "role": "employee",
-        "manager_id": "M001",
+        "manager_id": "M101",
     },
     "E102": {
         "password_hash": os.getenv("E102_PASSWORD_HASH"),
         "role": "employee",
         "manager_id": "M002",
     },
-    "M001": {
-        "password_hash": os.getenv("M001_PASSWORD_HASH"),
+    "M101": {
+        "password_hash": os.getenv("M101_PASSWORD_HASH"),
         "role": "manager",
     },
     "M002": {

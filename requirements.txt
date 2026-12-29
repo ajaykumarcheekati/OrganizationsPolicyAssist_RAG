@@ -25,3 +25,4 @@ sentence-transformers
 tiktoken
 uvicorn
 prometheus-fastapi-instrumentator
+psycopg[binary]

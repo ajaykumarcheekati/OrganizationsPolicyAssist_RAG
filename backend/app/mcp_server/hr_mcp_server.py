@@ -1,4 +1,12 @@
-
+from datetime import date
+from typing import Any
+from .leave_repo import (
+    get_leave_balance,
+    get_leave_requests,
+    apply_leave as repo_apply_leave,
+    approve_leave_request as repo_approve_leave_request,
+    reject_leave_request as repo_reject_leave_request,
+)
 import uvicorn
 
 from mcp.server.fastmcp import FastMCP
@@ -22,20 +30,14 @@ from starlette.authentication import (
     AuthenticationError,
     SimpleUser,
 )
-from starlette.middleware.authentication import AuthenticationMiddleware
 
-from app.security.identity import verify_identity_token
-
-import jwt
 
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
-from mcp.server.fastmcp import Context
-from mcp.server.auth.middleware.auth_context import get_access_token
-from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 from app.security.identity import verify_identity_token
+from .db import get_connection
 
 setup_tracing("hr-policy-mcp-server")
 tracer = trace.get_tracer("hr-policy-mcp-server")
@@ -130,6 +132,89 @@ def authorize_employee_access(
 ) -> bool:
     return authenticated_employee_id == requested_employee_id
 
+def _get_authenticated_employee() -> tuple[str, str]:
+    access_token = get_access_token()
+    if access_token is None or not access_token.subject:
+        raise PermissionError("Authentication required.")
+
+    employee_id = access_token.subject
+
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT role FROM employees WHERE employee_id = %s",
+                (employee_id,),
+            )
+            row = cur.fetchone()
+
+    if not row:
+        raise PermissionError(f"Employee '{employee_id}' not found in HR database.")
+
+    return employee_id, row["role"].upper()
+
+@mcp.tool()
+def get_pending_approvals() -> dict[str, Any]:
+    """Fetch PENDING leave requests for the authenticated manager's direct reports.
+    Restricted to callers with MANAGER or HR role.
+    """
+    with tracer.start_as_current_span("mcp.get_pending_approvals") as span:
+        span.set_attribute("mcp.tool_name", "get_pending_approvals")
+        try:
+            manager_id, role = _get_authenticated_employee()
+        except PermissionError as exc:
+            span.set_attribute("security.access_denied", True)
+            return {"ok": False, "error": "ACCESS_DENIED", "message": str(exc)}
+
+        if role not in ("MANAGER", "HR"):
+            span.set_attribute("security.access_denied", True)
+            return {
+                "ok": False,
+                "error": "ACCESS_DENIED",
+                "message": "Forbidden: only MANAGER or HR roles can view pending approvals.",
+            }
+
+        query = """
+            SELECT
+                lr.request_id,
+                lr.employee_id,
+                e.full_name AS employee_name,
+                lr.leave_type,
+                lr.start_date,
+                lr.end_date,
+                lr.days_requested,
+                lr.reason,
+                lr.status
+            FROM leave_requests lr
+            JOIN employees e ON e.employee_id = lr.employee_id
+            WHERE UPPER(lr.status) = 'PENDING'
+              AND (%s = 'HR' OR e.manager_id = %s)
+            ORDER BY lr.start_date ASC
+        """
+
+        with get_connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute(query, (role, manager_id))
+                rows = cur.fetchall()
+
+        return {
+            "ok": True,
+            "manager_id": manager_id,
+            "requests": [
+                {
+                    "request_id": r["request_id"],
+                    "employee_id": r["employee_id"],
+                    "employee_name": r["employee_name"],
+                    "leave_type": r["leave_type"],
+                    "start_date": r["start_date"].isoformat(),
+                    "end_date": r["end_date"].isoformat(),
+                    "days_requested": float(r["days_requested"]),
+                    "reason": r["reason"],
+                    "status": r["status"],
+                }
+                for r in rows
+            ],
+        }
+    
 @mcp.tool()
 def search_hr_policy(question: str) -> list[dict]:
     """Search company HR policies for rules, notice periods,
@@ -156,6 +241,26 @@ def search_hr_policy(question: str) -> list[dict]:
         ]
 
 
+@mcp.tool()
+def reject_leave_request(
+    request_id: int,
+    note: str = "",
+) -> dict[str, Any]:
+    """Reject a PENDING leave request for a direct report.
+    Restricted to callers with MANAGER or HR role.
+    """
+    manager_id, role = _get_authenticated_employee()
+    if role not in ("MANAGER", "HR"):
+        return {
+            "ok": False,
+            "error": "Forbidden: only MANAGER or HR roles can reject leave requests.",
+        }
+
+    return repo_reject_leave_request(
+        manager_id=manager_id,
+        request_id=request_id,
+        note=note,
+    )
 
 @mcp.tool()
 def check_employee_leave_eligibility(
@@ -202,7 +307,124 @@ def check_employee_leave_eligibility(
         )
 
 
+@mcp.tool()
+def get_my_leave_balance(year: int = 2026) -> dict[str, Any]:
+    """Fetch the authenticated employee's own leave balances for the given year."""
+    employee_id, _ = _get_authenticated_employee()
+    balances = get_leave_balance(employee_id=employee_id, year=year)
+    return {
+        "employee_id": employee_id,
+        "year": year,
+        "balances": [
+            {
+                "leave_type": row["leave_type"],
+                "total_days": float(row["total_days"]),
+                "used_days": float(row["used_days"]),
+                "remaining_days": float(row["remaining_days"]),
+            }
+            for row in balances
+        ],
+    }
 
+
+@mcp.tool()
+def apply_leave(
+    leave_type: str,
+    start_date: str,
+    end_date: str,
+    days_requested: float,
+    reason: str = "",
+) -> dict[str, Any]:
+    """
+    Submit a new PENDING leave request for the authenticated employee.
+    Dates must be in YYYY-MM-DD format.
+    """
+    employee_id, _ = _get_authenticated_employee()
+    result = repo_apply_leave(
+        employee_id=employee_id,
+        leave_type=leave_type.upper(),
+        start_date=date.fromisoformat(start_date),
+        end_date=date.fromisoformat(end_date),
+        days_requested=days_requested,
+        reason=reason,
+    )
+    if not result["ok"]:
+        return result
+
+    req = result["request"]
+    return {
+        "ok": True,
+        "request": {
+            "request_id": req["request_id"],
+            "employee_id": req["employee_id"],
+            "leave_type": req["leave_type"],
+            "start_date": req["start_date"].isoformat(),
+            "end_date": req["end_date"].isoformat(),
+            "days_requested": float(req["days_requested"]),
+            "status": req["status"],
+        },
+    }
+
+@mcp.tool()
+def get_my_leave_requests(status: str = "") -> dict[str, Any]:
+    """Fetch the authenticated employee's own leave requests.
+    Optional status filter: PENDING, APPROVED, REJECTED, or CANCELLED.
+    """
+    with tracer.start_as_current_span("mcp.get_my_leave_requests") as span:
+        span.set_attribute("mcp.tool_name", "get_my_leave_requests")
+        try:
+            employee_id, _ = _get_authenticated_employee()
+        except PermissionError as exc:
+            span.set_attribute("security.access_denied", True)
+            return {"ok": False, "error": "ACCESS_DENIED", "message": str(exc)}
+
+        rows = get_leave_requests(
+            employee_id=employee_id,
+            status=status.strip().upper() or None,
+        )
+        return {
+            "ok": True,
+            "employee_id": employee_id,
+            "requests": [
+                {
+                    "request_id": r["request_id"],
+                    "leave_type": r["leave_type"],
+                    "start_date": r["start_date"].isoformat(),
+                    "end_date": r["end_date"].isoformat(),
+                    "days_requested": float(r["days_requested"]),
+                    "reason": r["reason"],
+                    "status": r["status"],
+                    "approver_id": r["approver_id"],
+                    "decision_note": r["decision_note"],
+                }
+                for r in rows
+            ],
+        }
+    
+@mcp.tool()
+def approve_leave_request(
+    request_id: int,
+    note: str = "",
+) -> dict[str, Any]:
+    """
+    Approve a PENDING leave request for a direct report and atomically deduct balance.
+    Restricted to callers with MANAGER or HR role.
+    """
+    manager_id, role = _get_authenticated_employee()
+    if role not in ("MANAGER", "HR"):
+        return {
+            "ok": False,
+            "error": "Forbidden: only MANAGER or HR roles can approve leave requests.",
+        }
+
+    result = repo_approve_leave_request(
+        manager_id=manager_id,
+        request_id=request_id,
+        note=note,
+    )
+    if result.get("ok") and "remaining_days" in result:
+        result["remaining_days"] = float(result["remaining_days"])
+    return result
 
 if __name__ == "__main__":
     # FastMCP exposes a Streamable HTTP ASGI application.
