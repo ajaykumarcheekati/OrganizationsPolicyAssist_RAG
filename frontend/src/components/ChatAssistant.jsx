@@ -1,6 +1,13 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { hrApi } from "../api/hrApi";
+
+const QUICK_PROMPTS = [
+  "What is my PTO balance for 2026?",
+  "What is the notice period for requesting PTO?",
+  "Show me my pending leave requests",
+  "What are the rules for sick leave?",
+];
 
 export default function ChatAssistant() {
   const { session, handleApiError } = useAuth();
@@ -9,26 +16,28 @@ export default function ChatAssistant() {
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
+  const messagesEndRef = useRef(null);
+
   const [conversationId, setConversationId] = useState(() => {
-    const savedConversationId = localStorage.getItem(conversationStorageKey);
-
-    if (savedConversationId) return savedConversationId;
-
-    const newConversationId = crypto.randomUUID();
-    localStorage.setItem(conversationStorageKey, newConversationId);
-    return newConversationId;
+    const saved = localStorage.getItem(conversationStorageKey);
+    if (saved) return saved;
+    const created = crypto.randomUUID();
+    localStorage.setItem(conversationStorageKey, created);
+    return created;
   });
 
-  async function sendMessage(e) {
-    e.preventDefault();
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
-    const text = question.trim();
+  async function submitPrompt(rawText) {
+    const text = rawText.trim();
     if (!text || loading) return;
 
     const assistantId = crypto.randomUUID();
     setMessages((prev) => [
       ...prev,
-      { role: "user", content: text },
+      { id: crypto.randomUUID(), role: "user", content: text },
       {
         id: assistantId,
         role: "assistant",
@@ -56,6 +65,14 @@ export default function ChatAssistant() {
                 : m,
             ),
           );
+        } else if (event.type === "error") {
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.id === assistantId
+                ? { ...m, content: `Error: ${event.content}`, status: null }
+                : m,
+            ),
+          );
         } else if (event.type === "done") {
           setMessages((prev) =>
             prev.map((m) =>
@@ -79,9 +96,13 @@ export default function ChatAssistant() {
     }
   }
 
+  function sendMessage(e) {
+    e.preventDefault();
+    submitPrompt(question);
+  }
+
   function startNewConversation() {
     if (loading) return;
-
     const newConversationId = crypto.randomUUID();
     localStorage.setItem(conversationStorageKey, newConversationId);
     setConversationId(newConversationId);
@@ -89,44 +110,95 @@ export default function ChatAssistant() {
   }
 
   return (
-    <>
-      <div className="chat-actions">
-        <button type="button" onClick={startNewConversation} disabled={loading}>
-          New conversation
+    <div className="chat-shell">
+      <div className="chat-toolbar">
+        <div className="chat-toolbar-info">
+          <span className="status-dot" />
+          <span>HR Policy & Leave Assistant</span>
+        </div>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={startNewConversation}
+          disabled={loading}
+        >
+          + New conversation
         </button>
       </div>
 
       <div className="chat-messages">
-        {messages.length === 0 && (
-          <div className="welcome">
-            Ask about HR policies, your PTO balance, or plan your upcoming
-            leave.
-          </div>
-        )}
-
-        {messages.map((msg, index) => (
-          <div key={msg.id || index} className={`message ${msg.role}`}>
-            <strong>{msg.role === "user" ? "You" : "HR Assistant"}</strong>
-            <div style={{ whiteSpace: "pre-wrap" }}>
-              {msg.content || msg.status || ""}
+        {messages.length === 0 ? (
+          <div className="welcome-card">
+            <div className="welcome-icon">HR</div>
+            <h2>How can I help you today?</h2>
+            <p>
+              Ask about company leave policies, check your 2026 balances, or
+              apply for and track time off.
+            </p>
+            <div className="prompt-chips">
+              {QUICK_PROMPTS.map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  className="prompt-chip"
+                  onClick={() => submitPrompt(prompt)}
+                  disabled={loading}
+                >
+                  {prompt}
+                </button>
+              ))}
             </div>
           </div>
-        ))}
+        ) : (
+          messages.map((msg) => (
+            <div key={msg.id} className={`message-row ${msg.role}`}>
+              <div className={`avatar ${msg.role}`}>
+                {msg.role === "user" ? session.employeeId.slice(0, 2) : "AI"}
+              </div>
+              <div className={`message-bubble ${msg.role}`}>
+                <div className="message-sender">
+                  {msg.role === "user" ? "You" : "HR Assistant"}
+                </div>
+                {msg.content ? (
+                  <div className="message-text">{msg.content}</div>
+                ) : (
+                  <div className="message-status">
+                    <span className="typing-dot" />
+                    <span className="typing-dot" />
+                    <span className="typing-dot" />
+                    <span>{msg.status || "Thinking..."}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          ))
+        )}
+        <div ref={messagesEndRef} />
       </div>
 
-      <form onSubmit={sendMessage} className="chat-input">
+      <form
+        onSubmit={submitMessageSafe(sendMessage)}
+        className="chat-input-bar"
+      >
         <input
           type="text"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
-          placeholder="Ask your HR question..."
+          placeholder="Ask about HR policies, PTO balance, or leave requests..."
           disabled={loading}
         />
-
-        <button type="submit" disabled={loading || !question.trim()}>
-          {loading ? "Please wait" : "Send"}
+        <button
+          type="submit"
+          className="btn-primary"
+          disabled={loading || !question.trim()}
+        >
+          {loading ? "Sending..." : "Send"}
         </button>
       </form>
-    </>
+    </div>
   );
+}
+
+function submitMessageSafe(fn) {
+  return fn;
 }
