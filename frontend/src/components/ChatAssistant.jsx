@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { hrApi } from "../api/hrApi";
+import ReactMarkdown from "react-markdown";
 
 const QUICK_PROMPTS = [
   "What is my PTO balance for 2026?",
@@ -160,7 +161,13 @@ export default function ChatAssistant() {
                   {msg.role === "user" ? "You" : "HR Assistant"}
                 </div>
                 {msg.content ? (
-                  <div className="message-text">{msg.content}</div>
+                  <div className="message-text">
+                    {msg.role === "assistant" ? (
+                      <ReactMarkdown>{msg.content}</ReactMarkdown>
+                    ) : (
+                      msg.content
+                    )}
+                  </div>
                 ) : (
                   <div className="message-status">
                     <span className="typing-dot" />
