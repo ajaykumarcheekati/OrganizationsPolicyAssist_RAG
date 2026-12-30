@@ -15,8 +15,11 @@ from app.security.user_auth import (
     authenticate_user,
     create_user_token,
 )
+
+from fastapi.responses import StreamingResponse
 from app.agents.enterprise_hr_agent import (
-    ask_enterprise_agent
+    ask_enterprise_agent,
+    stream_enterprise_agent,
 )
 
 from app.security.dependencies import get_current_user
@@ -175,6 +178,24 @@ async def chat_with_agent(
             detail="Unable to process the agent request."
         )
 
+@app.post("/chat/agent/stream")
+async def chat_with_agent_stream(
+    request: ChatRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    return StreamingResponse(
+        stream_enterprise_agent(
+            question=request.question,
+            authenticated_employee_id=current_user["employee_id"],
+            conversation_id=str(request.conversation_id),
+        ),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
 
 @app.get("/health")
 def health():

@@ -56,6 +56,52 @@ export const hrApi = {
     });
   },
 
+  async chatStream(question, conversationId, token, onEvent) {
+    const response = await fetch(`${BASE_URL}/chat/agent/stream`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({
+        question,
+        conversation_id: conversationId,
+      }),
+    });
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => null);
+      const message =
+        typeof data?.detail === "string"
+          ? data.detail
+          : `Request failed (${response.status})`;
+      const error = new Error(message);
+      error.status = response.status;
+      error.details = data?.detail;
+      throw error;
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+      const parts = buffer.split("\n\n");
+      buffer = parts.pop() || "";
+
+      for (const part of parts) {
+        const line = part.split("\n").find((l) => l.startsWith("data: "));
+        if (!line) continue;
+        const payload = JSON.parse(line.slice(6));
+        onEvent(payload);
+      }
+    }
+  },
+
   submitPTO(requestedDays, startDate, token) {
     return request("/pto/requests", {
       method: "POST",

@@ -630,7 +630,59 @@ async def ask_enterprise_agent(
 
         return result["messages"][-1].content
 
+async def stream_enterprise_agent(
+    question: str,
+    authenticated_employee_id: str,
+    conversation_id: str | None = None,
+):
+    """Yield SSE-formatted chunks (token deltas, tool status, done)."""
+    conversation_id = conversation_id or str(uuid4())
+    thread_id = conversation_thread_id(authenticated_employee_id, conversation_id)
 
+    yield f"data: {json.dumps({'type': 'meta', 'conversation_id': conversation_id})}\n\n"
+
+    async with get_mcp_session(authenticated_employee_id) as session:
+        tools = _make_tools(session, authenticated_employee_id)
+        llm_with_tools = llm.bind_tools(tools)
+
+        async with get_chat_checkpointer() as checkpointer:
+            graph = HR_GRAPH_BUILDER.compile(checkpointer=checkpointer)
+
+            config = {
+                "configurable": {
+                    "thread_id": thread_id,
+                    "question": question,
+                    "authenticated_employee_id": authenticated_employee_id,
+                    "mcp_session": session,
+                    "tools": tools,
+                    "llm_with_tools": llm_with_tools,
+                },
+                "recursion_limit": 10,
+            }
+
+            async for msg, metadata in graph.astream(
+                {"messages": [HumanMessage(content=question)]},
+                config=config,
+                stream_mode="messages",
+            ):
+                node = metadata.get("langgraph_node", "")
+
+                # Skip internal intent classifier tokens
+                if node == "classify_intent":
+                    continue
+
+                # Optional: surface tool execution status to the UI
+                if node == "tools":
+                    yield f"data: {json.dumps({'type': 'status', 'content': 'Checking records...'})}\n\n"
+                    continue
+
+                # Stream only text tokens from user-facing nodes
+                if isinstance(msg, AIMessage) and msg.content:
+                    if isinstance(msg.content, str):
+                        yield f"data: {json.dumps({'type': 'token', 'content': msg.content})}\n\n"
+
+    yield f"data: {json.dumps({'type': 'done'})}\n\n"
+    
 # ---------------------------------------------------------------------------
 # Standalone testing
 # ---------------------------------------------------------------------------
