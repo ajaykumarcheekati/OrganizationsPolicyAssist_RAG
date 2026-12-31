@@ -1,4 +1,6 @@
 from datetime import date
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from decimal import Decimal
 from typing import Any
 from .db import get_connection
@@ -199,6 +201,83 @@ def reject_leave_request(
 
     return {
         "ok": True,
+        "request": {
+            "request_id": updated["request_id"],
+            "employee_id": updated["employee_id"],
+            "leave_type": updated["leave_type"],
+            "start_date": updated["start_date"].isoformat(),
+            "end_date": updated["end_date"].isoformat(),
+            "status": updated["status"],
+        },
+    }
+
+
+
+def cancel_leave_request(
+    employee_id: str,
+    request_id: int,
+    note: str = "",
+) -> dict[str, Any]:
+    """Cancel the employee's own PENDING or future APPROVED leave request (refunds balance if APPROVED)."""
+    today_ist = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT request_id, employee_id, leave_type, start_date, end_date, days_requested, status
+                FROM leave_requests
+                WHERE request_id = %s
+                FOR UPDATE
+                """,
+                (request_id,),
+            )
+            row = cur.fetchone()
+            if not row:
+                return {"ok": False, "error": f"Leave request {request_id} not found."}
+
+            #print both input and row emp id for debugging
+            print("[input employee_id]", employee_id)
+            print("table employee_id", row["employee_id"] )
+            if row["employee_id"] != employee_id:
+                return {"ok": False, "error": "You are not authorized to cancel this request."}
+
+            previous_status = row["status"].upper()
+            if previous_status in ("REJECTED", "CANCELLED"):
+                return {"ok": False, "error": f"Request {request_id} is already {row['status']}."}
+            if row["start_date"] <= today_ist:
+                return {"ok": False, "error": "Cannot cancel a leave request that has already started or passed."}
+
+            cur.execute(
+                """
+                UPDATE leave_requests
+                SET status = 'CANCELLED',
+                    decision_note = %s
+                WHERE request_id = %s
+                RETURNING request_id, employee_id, leave_type, start_date, end_date, status
+                """,
+                (note, request_id),
+            )
+            updated = cur.fetchone()
+
+            refunded_days = 0
+            if previous_status == "APPROVED":
+                cur.execute(
+                    """
+                    UPDATE leave_balances
+                    SET used_days = GREATEST(used_days - %s, 0)
+                    WHERE employee_id = %s AND leave_type = %s AND year = %s
+                    """,
+                    (row["days_requested"], employee_id, row["leave_type"], row["start_date"].year),
+                )
+                refunded_days = row["days_requested"]
+
+        conn.commit()
+
+    return {
+        "ok": True,
+        "previous_status": previous_status,
+        "refunded_days": refunded_days,
         "request": {
             "request_id": updated["request_id"],
             "employee_id": updated["employee_id"],

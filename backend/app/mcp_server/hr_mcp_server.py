@@ -6,6 +6,7 @@ from .leave_repo import (
     apply_leave as repo_apply_leave,
     approve_leave_request as repo_approve_leave_request,
     reject_leave_request as repo_reject_leave_request,
+    cancel_leave_request as repo_cancel_leave_request,
 )
 import uvicorn
 
@@ -262,6 +263,17 @@ def reject_leave_request(
         note=note,
     )
 
+@mcp.tool()
+def cancel_leave_request(request_id: int, reason: str | None = None) -> dict:
+    """Cancel the signed-in employee's own pending or future approved leave request."""
+    employee_id, _ = _get_authenticated_employee()  # from JWT context
+
+    return repo_cancel_leave_request(
+            employee_id=employee_id,
+            request_id=request_id,
+            note=reason,
+        )
+    
 @mcp.tool()
 def check_employee_leave_eligibility(
     employee_id: str,
